@@ -863,29 +863,41 @@
                                 </button>
                             </form>
                         </div>
-                        
-                        <!-- TABEL HISTORI PO & PENERIMAAN BARANG -->
-                        <div class="mt-8 mb-8">
-                            <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white"><i class="fas fa-history text-blue-500 mr-2"></i> Histori PO & Penerimaan Barang</h3>
-                            <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
-                                <div class="overflow-x-auto overflow-y-auto max-h-[300px] w-full custom-scroll">
-                                    <table class="w-full text-left whitespace-nowrap min-w-[600px]">
-                                        <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur sticky top-0 z-10">
-                                            <tr>
-                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Tanggal Request</th>
-                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
-                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Qty Order</th>
-                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Status</th>
-                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Aksi (Barang Datang)</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="po-history-body" class="divide-y divide-gray-100 dark:divide-gray-800">
-                                            <tr><td colspan="5" class="p-6 text-center text-gray-500">Memuat histori PO...</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
+
+                      <!-- TABEL HISTORI PO & PENERIMAAN BARANG -->
+<div class="mt-8 mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white"><i class="fas fa-history text-blue-500 mr-2"></i> Histori PO & Penerimaan Barang</h3>
+        <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-po-bulan" onchange="renderPOHistoryTable()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Semua Bulan</option>
+                <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option><option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option><option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option><option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
+            </select>
+            <input type="text" id="filter-po-tahun" onkeyup="renderPOHistoryTable()" placeholder="Tahun (Cth: 2026)" class="w-32 p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-blue-500">
+            <button onclick="resetFilterPOHistory()" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 text-xs font-bold rounded-xl transition">Reset</button>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
+        <div class="overflow-x-auto overflow-y-auto max-h-[300px] w-full custom-scroll">
+            <table class="w-full text-left whitespace-nowrap min-w-[600px]">
+                <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur sticky top-0 z-10">
+                    <tr>
+                        <th class="p-4 text-xs font-bold text-gray-500 uppercase">Tanggal Request</th>
+                        <th class="p-4 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
+                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Qty Order</th>
+                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Status</th>
+                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Aksi (Barang Datang)</th>
+                    </tr>
+                </thead>
+                <tbody id="po-history-body" class="divide-y divide-gray-100 dark:divide-gray-800">
+                    <tr><td colspan="5" class="p-6 text-center text-gray-500">Memuat histori PO...</td></tr>
+                </tbody>
+                <tfoot id="po-history-tfoot" class="sticky bottom-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
                     </section>
 
                     <!-- SPM: Daftar Harga & Produk -->
@@ -1893,6 +1905,12 @@
             if(elSpmTintaBulan) elSpmTintaBulan.value = currentBulan;
             const elSpmTintaTahun = document.getElementById('spm-tinta-tahun');
             if(elSpmTintaTahun) elSpmTintaTahun.value = currentTahun;
+
+            // TAMBAHKAN 4 BARIS INI:
+const elPoHistBulan = document.getElementById('filter-po-bulan');
+if(elPoHistBulan) elPoHistBulan.value = currentBulan;
+const elPoHistTahun = document.getElementById('filter-po-tahun');
+if(elPoHistTahun) elPoHistTahun.value = currentTahun;
           
             const daysInMonth = new Date(parseInt(currentTahun), currentBulanIndex + 1, 0).getDate();
             const workDays = (daysInMonth - 4) > 0 ? (daysInMonth - 4) : 1;
@@ -1904,6 +1922,7 @@
             let spmTargetRegulerData = [];
             let spmLaporanData = [];
             let spmTargetLainData = [];
+            let rawPOHistoryList = [];
 
             function parseBeratIsi(satuanStr) {
                 if(!satuanStr) return 1;
@@ -2288,37 +2307,95 @@
                 renderSPMData();
             });
 
-            const qPoHist = query(collection(db, "po_history"), where("spm_id", "==", uid));
-            onSnapshot(qPoHist, (snapHistPo) => {
-                let poHistHtml = '';
-                let histArr = [];
-                snapHistPo.forEach(doc => histArr.push({ id: doc.id, ...doc.data() }));
-                histArr.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+          window.renderPOHistoryTable = function() {
+    const fBulan = document.getElementById('filter-po-bulan')?.value || '';
+    const fTahun = (document.getElementById('filter-po-tahun')?.value || '').trim().toLowerCase();
 
-                histArr.forEach(data => {
-                    const d = new Date(data.tanggal);
-                    const tglFormat = d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'});
-                    
-                    let statusBadge = data.status === 'SELESAI' 
-                        ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
-                        : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
-                        
-                    let actionBtn = data.status === 'PENDING'
-                        ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${data.qty_order})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
-                        : `<span class="text-xs font-bold text-gray-400 whitespace-nowrap"><i class="fas fa-check-double"></i> Diterima</span>`;
+    const filtered = rawPOHistoryList.filter(data => {
+        const d = data.tanggal ? new Date(data.tanggal) : null;
+        const itemBulan = (d && !isNaN(d)) ? bulanArray[d.getMonth()] : '';
+        const itemTahun = (d && !isNaN(d)) ? d.getFullYear().toString() : '';
 
-                    poHistHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                        <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
-                        <td class="p-3 text-sm font-semibold">${data.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${data.kemasan}</span></td>
-                        <td class="p-3 text-sm text-center font-black text-indigo-600">${data.qty_order}</td>
-                        <td class="p-3 text-sm text-center">${statusBadge}</td>
-                        <td class="p-3 text-center">${actionBtn}</td>
-                    </tr>`;
-                });
-                if(histArr.length === 0) poHistHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500 italic">Belum ada histori PO direkam.</td></tr>';
-                const elPoHist = document.getElementById('po-history-body');
-                if (elPoHist) elPoHist.innerHTML = poHistHtml;
-            });
+        const matchBulan = !fBulan || itemBulan === fBulan;
+        const matchTahun = !fTahun || itemTahun.toLowerCase().includes(fTahun);
+        return matchBulan && matchTahun;
+    });
+
+    let poHistHtml = '';
+    let totalQtyOrder = 0;
+    let totalQtyDiterima = 0;
+    let totalQtyMenunggu = 0;
+
+    filtered.forEach(data => {
+        const d = new Date(data.tanggal);
+        const tglFormat = !isNaN(d)
+            ? d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'})
+            : '-';
+
+        const qty = parseFloat(data.qty_order) || 0;
+        totalQtyOrder += qty;
+        if (data.status === 'SELESAI') {
+            totalQtyDiterima += qty;
+        } else {
+            totalQtyMenunggu += qty;
+        }
+        
+        let statusBadge = data.status === 'SELESAI' 
+            ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
+            : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+            
+        let actionBtn = data.status === 'PENDING'
+            ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${data.qty_order})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
+            : `<span class="text-xs font-bold text-gray-400 whitespace-nowrap"><i class="fas fa-check-double"></i> Diterima</span>`;
+
+        poHistHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+            <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
+            <td class="p-3 text-sm font-semibold">${data.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${data.kemasan}</span></td>
+            <td class="p-3 text-sm text-center font-black text-indigo-600">${data.qty_order}</td>
+            <td class="p-3 text-sm text-center">${statusBadge}</td>
+            <td class="p-3 text-center">${actionBtn}</td>
+        </tr>`;
+    });
+
+    if (filtered.length === 0) {
+        poHistHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500 italic">Tidak ada data histori PO untuk filter bulan dan tahun ini.</td></tr>';
+    }
+    const elPoHist = document.getElementById('po-history-body');
+    if (elPoHist) elPoHist.innerHTML = poHistHtml;
+
+    const elPoTfoot = document.getElementById('po-history-tfoot');
+    if (elPoTfoot) {
+        if (filtered.length > 0) {
+            elPoTfoot.innerHTML = `
+            <tr class="bg-blue-50 dark:bg-blue-900/95 border-t border-blue-200 dark:border-blue-700">
+                <td colspan="2" class="p-3 text-xs font-black text-right text-blue-700 dark:text-blue-300 uppercase tracking-wider backdrop-blur-md">Total Rekap PO (${filtered.length} Item):</td>
+                <td class="p-3 text-sm font-black text-center text-indigo-600 dark:text-indigo-300 backdrop-blur-md">${totalQtyOrder}</td>
+                <td colspan="2" class="p-3 text-xs font-bold text-center text-gray-700 dark:text-gray-200 backdrop-blur-md">
+                    <span class="text-green-600 dark:text-green-400">Diterima: ${totalQtyDiterima}</span> &bull; <span class="text-yellow-600 dark:text-yellow-400">Menunggu: ${totalQtyMenunggu}</span>
+                </td>
+            </tr>`;
+        } else {
+            elPoTfoot.innerHTML = '';
+        }
+    }
+};
+
+window.resetFilterPOHistory = function() {
+    const elBulan = document.getElementById('filter-po-bulan');
+    const elTahun = document.getElementById('filter-po-tahun');
+    if (elBulan) elBulan.value = '';
+    if (elTahun) elTahun.value = '';
+    window.renderPOHistoryTable();
+};
+
+const qPoHist = query(collection(db, "po_history"), where("spm_id", "==", uid));
+onSnapshot(qPoHist, (snapHistPo) => {
+    rawPOHistoryList = [];
+    snapHistPo.forEach(doc => rawPOHistoryList.push({ id: doc.id, ...doc.data() }));
+    rawPOHistoryList.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+    window.renderPOHistoryTable();
+});
+
         }
 
         window.filterLaporanProduk = function() {
