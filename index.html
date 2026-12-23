@@ -3098,14 +3098,27 @@ onSnapshot(qPoHist, (snapHistPo) => {
                     } catch(err) { console.error("Gagal simpan histori PO:", err); }
                 }
 
-                Swal.close();
-                let orderListText = '';
-                poItemList.forEach((item, idx) => { orderListText += `${idx+1}. ${item.nama} (${item.kemasan}) - *${item.qty} Qty*\n`; });
+                                let orderListText = '';
+                poItemList.forEach((item, idx) => { 
+                    orderListText += `${idx+1}. ${item.nama} (${item.kemasan}) - *${item.qty} Qty*\n`; 
+                });
                 let waText = `Halo Tim Sales,\n\nSaya dari toko *${toko}* ingin melakukan Purchase Order (PO) untuk restock barang.\n\n*Daftar Order:*\n${orderListText}\nMohon bantuannya untuk diproses. *File PDF bukti PO akan saya kirimkan setelah pesan ini.*\n\nTerima kasih.`;
-                
                 let waUrl = `https://wa.me/${noWa}?text=${encodeURIComponent(waText)}`;
-                window.open(waUrl, '_blank');
-                poItemList = []; renderPOList();
+
+                poItemList = []; 
+                renderPOList();
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'PDF Berhasil Diunduh!',
+                    html: `Dokumen PO sudah tersimpan. Klik tombol di bawah untuk langsung mengirim pesan ke WhatsApp Sales.<br><br>
+                    <a href="${waUrl}" target="_blank" onclick="Swal.close()" class="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl transition">
+                        <i class="fab fa-whatsapp text-xl"></i> Kirim ke WhatsApp Sekarang
+                    </a>`,
+                    showConfirmButton: false,
+                    showCloseButton: true
+                });
+
             });
         });
 
