@@ -34,6 +34,18 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+                    /* Animasi Teks Berjalan Footer */
+        @keyframes marqueeSlow {
+          0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+        }
+          .animate-marquee-slow {
+          display: inline-block;
+          white-space: nowrap;
+          will-change: transform;
+          animation: marqueeSlow 18s linear infinite;
+          }
+
     </style>
 </head>
 <body class="font-sans text-gray-800 dark:text-gray-200 transition-colors duration-300 overflow-hidden bg-gray-50 dark:bg-darkbg relative">
@@ -129,8 +141,8 @@
                     <li><button id="btn-tl-dash" onclick="bukaMenu('tl-dash', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-chart-line w-5 text-center"></i> Dashboard</button></li>
                     <li><button onclick="bukaMenu('tl-toko', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-store w-5 text-center"></i> Manajemen Toko</button></li>
                     <li><button onclick="bukaMenu('tl-produk-toko', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-boxes w-5 text-center"></i> Stok Toko</button></li>
-                    <li><button onclick="bukaMenu('tl-rekap-toko', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-file-excel w-5 text-center"></i> Rekap Penjualan</button></li>
-                    
+                    <li><button onclick="bukaMenu('tl-po-toko', this)" class="w-full flex items-center justify-between px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><span class="flex items-center gap-3"><i class="fas fa-file-invoice w-5 text-center"></i> Request PO Toko</span><span id="notif-po-dot" class="hidden w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse"></span></button></li>
+                    <li><button onclick="bukaMenu('tl-rekap-toko', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-file-excel w-5 text-center"></i> Rekap Penjualan</button></li>                    
                     <li class="text-[10px] font-black text-gray-400 uppercase tracking-widest px-3 mb-2 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">Manajemen Target</li>
                     <li><button onclick="bukaMenu('tl-target', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-bullseye w-5 text-center text-red-500"></i> Target Reguler</button></li>
                     <li><button onclick="bukaMenu('tl-target-lain', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600"><i class="fas fa-star w-5 text-center text-orange-500"></i> Fokus Produk Lain</button></li>
@@ -140,7 +152,7 @@
                 <!-- MENU SPM / SPG -->
               <ul id="menu-spm" class="hidden p-4 space-y-2">
                     <li class="text-[10px] font-black text-gray-400 uppercase tracking-widest px-3 mb-2">Kinerja & Laporan</li>
-                    <li><button id="btn-spm-dash" onclick="bukaMenu('spm-dash', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-green-50 hover:text-green-600"><i class="fas fa-chart-pie w-5 text-center"></i> Dashboard</button></li>
+                    <li><button id="btn-spm-dash" onclick="bukaMenu('spm-dash', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-green-50 hover:text-green-600"><i class="fas fa-chart-pie w-5 text-center"></i> Dashboard Anda</button></li>
                     <li><button onclick="bukaMenu('spm-laporan', this)" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-semibold text-gray-600 dark:text-gray-300 hover:bg-green-50 hover:text-green-600"><i class="fas fa-edit w-5 text-center"></i> Laporan Harian</button></li>
                     
                     <!-- DUA MENU BARU -->
@@ -250,7 +262,7 @@
                                 <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Nama SPM/G</label><input type="text" id="t-pegawai" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500 transition"></div>
                                 <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Jabatan</label><select id="t-jab" class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500 transition"><option>SPM</option><option>SPB</option><option>SPG</option></select></div>
                                 <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Email Login</label><input type="email" id="t-email" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500 transition"></div>
-                                <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Password Login</label><input type="password" id="t-pass" required minlength="6" class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500 transition"></div>
+                                <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Password Login</label><input type="password" id="t-pass" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500 transition"></div>
                                 
                                 <!-- Opsi Wilayah Dinamis -->
                                 <div>
@@ -335,6 +347,31 @@
                             </div>
                         </div>
                     </section>
+
+                  <!-- TL: Request PO Toko -->
+                  <section id="tl-po-toko" class="menu-section hidden fade-in">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
+                      <div class="flex items-center gap-3">
+                      <div class="p-3 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-xl"><i class="fas fa-file-invoice text-xl"></i></div>
+                  <div>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Request PO Toko</h2>
+                <p class="text-sm font-medium text-gray-500">Pantau permintaan PO dari setiap toko secara terpisah.</p>
+                </div>
+              </div>
+          <div class="w-full sm:w-72">
+              <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"><i class="fas fa-search"></i></span>
+                <input type="text" id="search-po-toko" onkeyup="renderPoTokoTL()" placeholder="Cari nama toko / SPM..." class="w-full pl-10 pr-4 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-indigo-500 border-gray-200 dark:border-gray-700">
+                  </div>
+                    </div>
+                      </div>
+
+                <div id="tl-po-toko-container" class="grid grid-cols-1 gap-6">
+                  <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center text-gray-500">
+                            Memuat data Request PO Toko...
+                    </div>
+                  </div>
+            </section>
 
                     <!-- TL: Halaman Rekap Omzet Per Toko & Per Bulan/Tahun -->
                     <section id="tl-rekap-toko" class="menu-section hidden fade-in">
@@ -444,7 +481,7 @@
                             <div class="p-3 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-xl"><i class="fas fa-star text-xl"></i></div>
                             <div>
                                 <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Tambah Target Fokus</h2>
-                                <p class="text-sm font-medium text-gray-500">Target tambahan khusus Produk Kategori RM (Ready Mix).</p>
+                                <p class="text-sm font-medium text-gray-500">Target tambahan berdasarkan berat/isi dan nilai produk spesifik.</p>
                             </div>
                         </div>
 
@@ -452,7 +489,7 @@
                             <form id="form-target-lain" class="space-y-5">
                                 <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Pilih Toko</label><select id="lain-toko-select" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-orange-500 transition"><option value="">Pilih Toko Terlebih Dahulu...</option></select></div>
                                 <div>
-                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Pilih Produk (Khusus Kategori RM)</label>
+                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Pilih Produk</label>
                                     <select id="lain-produk-select" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-orange-500 transition">
                                         <option value="" disabled selected>Pilih Toko Dahulu...</option>
                                     </select>
@@ -558,7 +595,7 @@
                         </div>
 
                         <div class="mb-8">
-                            <h3 class="text-xl font-bold mb-4"><i class="fas fa-bullseye text-orange-500"></i> Target Produk Fokus (RM)</h3>
+                            <h3 class="text-xl font-bold mb-4"><i class="fas fa-bullseye text-orange-500"></i> Target Produk Fokus</h3>
                             <div id="spm-target-fokus-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 <div class="bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-gray-500 text-sm">
                                     Memuat target produk fokus...
@@ -651,13 +688,7 @@
                                 <div><label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Tanggal Penjualan</label><input type="date" id="lap-tgl" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-green-500 transition"></div>
                                 <div>
                                     <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Pilih Produk</label>
-                                    <!-- Tambahan Kolom Pencarian -->
-                                    <div class="relative mt-1 mb-2">
-                                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"><i class="fas fa-search"></i></span>
-                                        <input type="text" id="search-lap-produk" onkeyup="filterLaporanProduk()" placeholder="Ketik nama produk untuk mencari..." class="w-full pl-10 pr-4 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:bg-white focus:ring-2 focus:ring-green-500 transition border-gray-200 dark:border-gray-700">
-                                    </div>
-                                    <!-- Dropdown Pilih Produk -->
-                                    <select id="lap-produk" required class="w-full p-3 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-green-500 transition">
+                                    <select id="lap-produk" required class="w-full p-3 mt-1 border rounded-xl bg-gray-50 dark:bg-gray-900 focus:bg-white outline-none focus:ring-2 focus:ring-green-500 transition">
                                         <option value="" disabled selected>Memuat Data Produk Toko...</option>
                                     </select>
                                 </div>
@@ -678,16 +709,6 @@
                             <h3 class="text-xl font-bold text-gray-800 dark:text-white"><i class="fas fa-history text-indigo-500 mr-2"></i> Rekap & Histori Penjualan</h3>
                             <div class="flex flex-wrap items-center gap-2">
                                 <input type="date" id="filter-search-tgl" onchange="filterHistoriPenjualan()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none">
-                                
-                                <!-- TAMBAHAN: Filter Kategori -->
-                                <select id="filter-search-kategori" onchange="filterHistoriPenjualan()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none">
-                                    <option value="">Semua Kategori</option>
-                                    <option value="CCM">CCM</option>
-                                    <option value="RM">Ready Mix (RM)</option>
-                                    <option value="ALAT">Alat</option>
-                                    <option value="DLL">Lain-lain</option>
-                                </select>
-
                                 <select id="filter-search-bulan" onchange="filterHistoriPenjualan()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none">
                                     <option value="">Semua Bulan</option>
                                     <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option><option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option><option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option><option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
@@ -698,50 +719,40 @@
                         </div>
 
                         <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800 mb-8">
-                            <div class="overflow-x-auto overflow-y-auto max-h-[400px] w-full custom-scroll relative">
+                            <div class="overflow-x-auto w-full">
                                 <table class="w-full text-left whitespace-nowrap min-w-[800px]">
-                                    <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur sticky top-0 z-10 shadow-sm">
+                                    <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur">
                                         <tr>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase">Tanggal</th>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase">Toko</th>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase">Kategori</th>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
-                                            <th class="p-4 text-xs font-bold text-gray-500 uppercase">Kemasan</th>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase">Qty</th>
-                                            <th class="p-4 text-xs font-bold text-gray-500 uppercase">Total Rp</th>
+                                            <th class="p-4 text-xs font-bold text-gray-500 uppercase">Total Nilai Rp</th>
                                             <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="spm-histori-body" class="divide-y divide-gray-100 dark:divide-gray-800 relative z-0">
-                                        <tr><td colspan="8" class="p-6 text-center text-gray-500">Memuat histori penjualan...</td></tr>
+                                    <tbody id="spm-histori-body" class="divide-y divide-gray-100 dark:divide-gray-800">
+                                        <tr><td colspan="7" class="p-6 text-center text-gray-500">Memuat histori penjualan...</td></tr>
                                     </tbody>
-                                    <!-- TAMBAHAN: TFOOT STICKY DI BAWAH -->
-                                    <tfoot id="spm-histori-tfoot" class="sticky bottom-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
-                                    </tfoot>
                                 </table>
                             </div>
-                        </div>                         
+                        </div>
+                                   
                     </section>
 
-                    <!-- SECTION SPM - LAPORAN PEMAKAIAN TINTA -->
+                                      <!-- ============================================== -->
+                    <!-- SECTION BARU: SPM - LAPORAN PEMAKAIAN TINTA -->
+                    <!-- ============================================== -->
                     <section id="spm-tinta" class="menu-section hidden fade-in">
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
-                            <div class="flex items-center gap-3">
-                                <div class="p-3 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-xl"><i class="fas fa-tint text-xl"></i></div>
-                                <div>
-                                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Laporan Pemakaian Tinta</h2>
-                                    <p class="text-sm font-medium text-gray-500">Rekap data pemakaian khusus produk Colourant (Tidak dihitung sebagai Omzet).</p>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <select id="spm-tinta-bulan" onchange="renderSPMTintaTable()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-purple-500">
-                                    <option value="">Semua Bulan</option>
-                                    <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option><option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option><option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option><option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
-                                </select>
-                                <input type="text" id="spm-tinta-tahun" onkeyup="renderSPMTintaTable()" placeholder="Tahun (Cth: 2026)" class="w-32 p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-purple-500">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-xl"><i class="fas fa-tint text-xl"></i></div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Laporan Pemakaian Tinta</h2>
+                                <p class="text-sm font-medium text-gray-500">Rekap data pemakaian khusus produk Colourant (Tidak dihitung sebagai Omzet).</p>
                             </div>
                         </div>
-                      
+
                         <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800 mb-8">
                             <div class="overflow-x-auto w-full custom-scroll">
                                 <table class="w-full text-left whitespace-nowrap min-w-[700px]">
@@ -762,23 +773,15 @@
                         </div>
                     </section>
 
-                    <!-- SECTION SPM - PENCAPAIAN PRODUK FOKUS -->
+                    <!-- ============================================== -->
+                    <!-- SECTION BARU: SPM - PENCAPAIAN PRODUK FOKUS -->
+                    <!-- ============================================== -->
                     <section id="spm-fokus" class="menu-section hidden fade-in">
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
-                            <div class="flex items-center gap-3">
-                                <div class="p-3 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-xl"><i class="fas fa-bullseye text-xl"></i></div>
-                                <div>
-                                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Rekap Pencapaian Produk Fokus</h2>
-                                    <p class="text-sm font-medium text-gray-500">Pantau rincian target berat/isi produk fokus secara menyamping.</p>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <select id="spm-rekap-fokus-bulan" onchange="renderSPMRekapFokusTable()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none">
-                                    <option value="">Semua Bulan</option>
-                                    <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option><option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option><option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option><option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
-                                </select>
-                                <input type="text" id="spm-rekap-fokus-tahun" onkeyup="renderSPMRekapFokusTable()" placeholder="Tahun (Cth: 2026)" class="w-32 p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none">
-                                <button onclick="exportTableToExcel('spm-rekap-fokus-table', 'Rekap_Penjualan_Target_Fokus_SPM.xls')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm"><i class="fas fa-file-excel mr-1"></i> Excel</button>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-xl"><i class="fas fa-bullseye text-xl"></i></div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Rekap Pencapaian Produk Fokus</h2>
+                                <p class="text-sm font-medium text-gray-500">Pantau rincian target berat/isi produk fokus secara menyamping.</p>
                             </div>
                         </div>
 
@@ -796,6 +799,7 @@
                         </div>
                     </section>
 
+                    
                     <!-- SPM: FITUR PO KE SALES -->
                     <section id="spm-po" class="menu-section hidden fade-in">
                         <div class="flex items-center gap-3 mb-6">
@@ -819,11 +823,7 @@
                                     <div class="space-y-3">
                                         <div>
                                             <label class="text-xs font-semibold text-gray-600 dark:text-gray-400">Pilih Produk</label>
-                                            <div class="relative mt-1 mb-2">
-                                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"><i class="fas fa-search"></i></span>
-                                                <input type="text" id="search-po-produk" onkeyup="filterPOProduk()" placeholder="Ketik nama produk untuk mencari..." class="w-full pl-10 pr-4 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 transition border-gray-200 dark:border-gray-700">
-                                            </div>
-                                            <select id="po-produk" class="w-full p-2.5 border rounded-lg bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 outline-none transition text-sm">
+                                            <select id="po-produk" class="w-full p-2.5 mt-1 border rounded-lg bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 outline-none transition text-sm">
                                                 <option value="" disabled selected>Memuat Data Produk Toko...</option>
                                             </select>
                                         </div>
@@ -863,64 +863,52 @@
                                 </button>
                             </form>
                         </div>
-
-                      <!-- TABEL HISTORI PO & PENERIMAAN BARANG -->
-<div class="mt-8 mb-8">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
-        <h3 class="text-xl font-bold text-gray-800 dark:text-white"><i class="fas fa-history text-blue-500 mr-2"></i> Histori PO & Penerimaan Barang</h3>
-        <div class="flex flex-wrap items-center gap-2">
-            <select id="filter-po-bulan" onchange="renderPOHistoryTable()" class="p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">Semua Bulan</option>
-                <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option><option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option><option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option><option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
-            </select>
-            <input type="text" id="filter-po-tahun" onkeyup="renderPOHistoryTable()" placeholder="Tahun (Cth: 2026)" class="w-32 p-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-blue-500">
-            <button onclick="resetFilterPOHistory()" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 text-xs font-bold rounded-xl transition">Reset</button>
-        </div>
-    </div>
-    <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
-        <div class="overflow-x-auto overflow-y-auto max-h-[300px] w-full custom-scroll">
-            <table class="w-full text-left whitespace-nowrap min-w-[600px]">
-                <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur sticky top-0 z-10">
-                    <tr>
-                        <th class="p-4 text-xs font-bold text-gray-500 uppercase">Tanggal Request</th>
-                        <th class="p-4 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
-                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Qty Order</th>
-                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Status</th>
-                        <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Aksi (Barang Datang)</th>
-                    </tr>
-                </thead>
-                <tbody id="po-history-body" class="divide-y divide-gray-100 dark:divide-gray-800">
-                    <tr><td colspan="5" class="p-6 text-center text-gray-500">Memuat histori PO...</td></tr>
-                </tbody>
-                <tfoot id="po-history-tfoot" class="sticky bottom-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
-                </tfoot>
-            </table>
-        </div>
-    </div>
-</div>
+                        
+                        <!-- TABEL HISTORI PO & PENERIMAAN BARANG -->
+                        <div class="mt-8 mb-8">
+                            <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white"><i class="fas fa-history text-blue-500 mr-2"></i> Histori PO & Penerimaan Barang</h3>
+                            <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
+                                <div class="overflow-x-auto overflow-y-auto max-h-[300px] w-full custom-scroll">
+                                    <table class="w-full text-left whitespace-nowrap min-w-[600px]">
+                                        <thead class="bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur sticky top-0 z-10">
+                                            <tr>
+                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Tanggal Request</th>
+                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
+                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Qty Order</th>
+                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Status</th>
+                                                <th class="p-4 text-xs font-bold text-gray-500 uppercase text-center">Aksi (Barang Datang)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="po-history-body" class="divide-y divide-gray-100 dark:divide-gray-800">
+                                            <tr><td colspan="5" class="p-6 text-center text-gray-500">Memuat histori PO...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </section>
 
                     <!-- SPM: Daftar Harga & Produk -->
                     <section id="spm-rekap" class="menu-section hidden fade-in">
                         <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-3">
-                            <h2 class="text-2xl font-bold">Daftar Produk & Harga</h2>
-                            <div class="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
-                            <select id="filter-kategori-produk" onchange="filterRekapProduk()" class="w-full sm:w-40 p-2 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-green-500 border-gray-200 dark:border-gray-700 transition">
-                                <option value="">Semua Kategori</option>
-                                <option value="CCM">CCM</option>
-                                <option value="RM">Ready Mix (RM)</option>
-                                <option value="ALAT">Alat</option>
-                                <option value="DLL">Lain-lain</option>
-                        </select>
-                                <div class="relative w-full sm:w-64">
-                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"><i class="fas fa-search"></i></span>
-                                  <input type="text" id="search-rekap-produk" onkeyup="filterRekapProduk()" placeholder="Cari nama produk..." class="w-full pl-10 pr-4 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-green-500 border-gray-200 dark:border-gray-700 transition">
-                              </div>
-                            <!-- TOMBOL EXPORT BARU -->
-                                <button onclick="exportProdukToExcel()" class="px-3.5 py-2 bg-[#107c41] hover:bg-green-700 text-white text-xs font-bold rounded-xl transition shadow-sm"><i class="fas fa-file-excel mr-1"></i> Excel</button>
-                                <button onclick="exportProdukToPDF()" class="px-3.5 py-2 bg-[#d32f2f] hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow-sm"><i class="fas fa-file-pdf mr-1"></i> PDF</button>
-                            </div>
-                        </div>
+    <h2 class="text-2xl font-bold">Daftar Produk & Harga</h2>
+    <div class="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
+        <!-- Dropdown Filter Kategori -->
+        <select id="filter-kategori-produk" onchange="filterRekapProduk()" class="w-full sm:w-40 p-2 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-green-500 border-gray-200 dark:border-gray-700 transition">
+            <option value="">Semua Kategori</option>
+            <option value="CCM">CCM</option>
+            <option value="RM">Ready Mix (RM)</option>
+            <option value="ALAT">Alat</option>
+            <option value="DLL">Lain-lain</option>
+        </select>
+        
+        <!-- Input Pencarian Nama -->
+        <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"><i class="fas fa-search"></i></span>
+            <input type="text" id="search-rekap-produk" onkeyup="filterRekapProduk()" placeholder="Cari nama produk..." class="w-full pl-10 pr-4 py-2 border rounded-xl text-sm bg-white dark:bg-gray-900 outline-none focus:ring-2 focus:ring-green-500 border-gray-200 dark:border-gray-700 transition">
+        </div>
+    </div>
+</div>
 
                         <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
                             <div class="overflow-x-auto overflow-y-auto max-h-[400px] w-full custom-scroll">
@@ -944,10 +932,12 @@
                     </section>
                 </div>
 
-                <!-- FOOTER -->
-                <footer class="mt-6 pt-6 pb-6 border-t border-gray-200 dark:border-gray-800 flex justify-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-center flex-shrink-0">
-                    <div>
-                        © App by Bg Fer™ - 2026
+                                <!-- FOOTER -->
+                <footer class="mt-6 pt-4 pb-4 border-t border-gray-200 dark:border-gray-800 w-full overflow-hidden flex-shrink-0">
+                    <div class="w-full overflow-hidden">
+                        <p class="animate-marquee-slow text-sm font-medium tracking-wide text-gray-600 dark:text-gray-300">
+                            © Copyright App By Bg Fer - 2026
+                        </p>
                     </div>
                 </footer>
             </main>
@@ -1057,31 +1047,6 @@
         let rawProdukListSPM = []; 
         window.globalUserData = null;
 
-        window.handleLainTokoChange = function(selectedTokoId) {
-            const produkSelect = document.getElementById('lain-produk-select');
-            produkSelect.innerHTML = '<option value="" disabled selected>Memuat produk toko (Kategori RM)...</option>';
-            if(!selectedTokoId) return;
-
-            let pOpts = '<option value="" disabled selected>Pilih Produk Fokus Toko (RM Only)...</option>';
-            let hasProd = false;
-
-            const targetToko = rawTokoProdukList.find(t => t.id === selectedTokoId);
-            const namaTokoTerpilih = targetToko ? targetToko.namaToko : '';
-
-            if(window.globalAllProdukData) {
-                window.globalAllProdukData.forEach(p => {
-                    if (p.toko === namaTokoTerpilih && (p.kategori || '').toUpperCase() === 'RM') {
-                        hasProd = true;
-                        const namaBersih = bersihkanNamaProdukFokus(p.nama);
-                        pOpts += `<option value="${namaBersih}" data-kat="${p.kategori}">${p.kategori} - ${namaBersih} (${p.satuan})</option>`;
-                    }
-                });
-            }
-
-            if(!hasProd) pOpts = '<option value="" disabled selected>Toko ini tidak memiliki produk RM (Ready Mix).</option>';
-            produkSelect.innerHTML = pOpts;
-        };
-
         function bersihkanNamaProdukFokus(namaAsli) {
             if (!namaAsli) return '';
             let bersih = namaAsli
@@ -1188,14 +1153,9 @@
             let produkKatMap = {}; 
             let produkSatuanMapTL = {}; 
             let allProdukData = [];
-            window.globalAllProdukData = allProdukData; 
             let allTargetLainTL = [];
             let allLaporanTL = [];
             let allTargetReguler = [];
-
-            document.getElementById('lain-toko-select').onchange = function() {
-                window.handleLainTokoChange(this.value);
-            };
 
             function parseBeratIsi(satuanStr) {
                 if(!satuanStr) return 1;
@@ -1215,9 +1175,6 @@
                 
                 let fokusMap = {};
                 allTargetLainTL.forEach(tgt => {
-                    const katProduk = produkKatMap[tgt.produk] || 'RM';
-                    if(katProduk === 'CCM') return;
-
                     const tInfo = tokoInfoMap[tgt.toko_id] || { nama: 'Unknown', toko: 'Unknown' };
                     if(tInfo.nama === 'VACANT') return;
                     
@@ -1243,9 +1200,6 @@
                     if(!lap.nama_produk) return;
                     let lapBulan = lap.bulan, lapTahun = lap.tahun, spmId = lap.spm_id;
                     
-                    const katLap = produkKatMap[lap.produk_id] || produkKatMap[lap.nama_produk] || '';
-                    if (katLap === 'CCM') return;
-
                     for(let key in fokusMap) {
                         let f = fokusMap[key];
                         if(f.tokoId === spmId && f.bulan === lapBulan && f.tahun === lapTahun) {
@@ -1293,6 +1247,7 @@
                 let storeMonthlyData = {};
 
                 allLaporanTL.forEach(lap => {
+                    // Bypass colourant agar omzet tidak masuk ke dashboard TL
                     const isColourant = (lap.nama_produk || '').toLowerCase().includes('colourant');
                     if(isColourant) return; 
 
@@ -1430,6 +1385,7 @@
                 document.getElementById('tl-ranking-body').innerHTML = tbody;
             }
 
+            // LISTENER DIPISAH AGAR TIDAK BERTUMPUK (MENGHILANGKAN BUG DATA HILANG)
             const qSpm = query(collection(db, "users"), where("tl_id", "==", uid), where("role", "==", "SPM"));
             onSnapshot(qSpm, (snapSpm) => {
                 let dropdownHtml = '<option value="">Pilih Toko & Tim...</option>';
@@ -1499,7 +1455,6 @@
                         produkSatuanMapTL[p.nama] = p.satuan;
                     }
                 });
-                window.globalAllProdukData = allProdukData;
                 renderTLData();
             });
 
@@ -1517,6 +1472,102 @@
                 renderTLData();
             });
 
+          let allPoTL = [];
+const qPoTL = query(collection(db, "po_history"), where("tl_id", "==", uid));
+onSnapshot(qPoTL, (snapPo) => {
+    allPoTL = [];
+    snapPo.forEach(docSnap => allPoTL.push({ id: docSnap.id, ...docSnap.data() }));
+    allPoTL.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+    // Tampilkan / Sembunyikan Titik Merah Notifikasi jika ada status PENDING
+    const adaPending = allPoTL.some(item => item.status === 'PENDING');
+    const dot = document.getElementById('notif-po-dot');
+    if (dot) {
+        if (adaPending) dot.classList.remove('hidden');
+        else dot.classList.add('hidden');
+    }
+
+    if (window.renderPoTokoTL) window.renderPoTokoTL();
+});
+
+window.renderPoTokoTL = function() {
+    const container = document.getElementById('tl-po-toko-container');
+    if (!container) return;
+
+    const keyword = (document.getElementById('search-po-toko')?.value || '').toLowerCase();
+    
+    // Pisahkan / Kelompokkan per Nama Toko
+    let groupedByToko = {};
+    allPoTL.forEach(item => {
+        const namaToko = item.toko || 'Toko Tidak Diketahui';
+        const namaSpm = item.nama_spm || (tokoInfoMap[item.spm_id]?.nama) || '-';
+        if (keyword && !namaToko.toLowerCase().includes(keyword) && !namaSpm.toLowerCase().includes(keyword)) {
+            return;
+        }
+        if (!groupedByToko[namaToko]) {
+            groupedByToko[namaToko] = { items: [], pendingCount: 0 };
+        }
+        groupedByToko[namaToko].items.push({ ...item, nama_spm: namaSpm });
+        if (item.status === 'PENDING') groupedByToko[namaToko].pendingCount++;
+    });
+
+    const tokoKeys = Object.keys(groupedByToko);
+    if (tokoKeys.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center text-gray-500">Belum ada Request PO dari toko.</div>`;
+        return;
+    }
+
+    let html = '';
+    tokoKeys.forEach(toko => {
+        const group = groupedByToko[toko];
+        const badgeNotif = group.pendingCount > 0 
+            ? `<span class="flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-bold border border-red-100"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> ${group.pendingCount} Menunggu</span>`
+            : `<span class="px-2.5 py-1 bg-green-50 text-green-600 rounded-lg text-xs font-bold border border-green-100">Semua Selesai</span>`;
+
+        let rows = '';
+        group.items.forEach(po => {
+            const d = new Date(po.tanggal);
+            const tglFormat = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const statusBadge = po.status === 'SELESAI'
+                ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
+                : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+
+            rows += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
+                <td class="p-3 text-sm font-medium">${po.nama_spm}</td>
+                <td class="p-3 text-sm font-semibold">${po.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${po.kemasan}</span></td>
+                <td class="p-3 text-sm text-center font-black text-indigo-600">${po.qty_order}</td>
+                <td class="p-3 text-sm text-center">${statusBadge}</td>
+            </tr>`;
+        });
+
+        html += `
+        <div class="bg-white dark:bg-darkcard rounded-2xl shadow-sm overflow-hidden border border-gray-100 dark:border-gray-800">
+            <div class="p-4 bg-gray-50/80 dark:bg-gray-800/80 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                <h3 class="font-bold text-indigo-600 flex items-center gap-2"><i class="fas fa-store"></i> ${toko}</h3>
+                ${badgeNotif}
+            </div>
+            <div class="overflow-x-auto w-full custom-scroll">
+                <table class="w-full text-left whitespace-nowrap min-w-[600px]">
+                    <thead class="bg-gray-50/50 dark:bg-gray-800/50">
+                        <tr>
+                            <th class="p-3 text-xs font-bold text-gray-500 uppercase">Tanggal Request</th>
+                            <th class="p-3 text-xs font-bold text-gray-500 uppercase">SPM/G/B</th>
+                            <th class="p-3 text-xs font-bold text-gray-500 uppercase">Detail Produk</th>
+                            <th class="p-3 text-xs font-bold text-gray-500 uppercase text-center">Qty Order</th>
+                            <th class="p-3 text-xs font-bold text-gray-500 uppercase text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                        ${rows}
+                    </tbody>
+                </table>
+            </div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+};
             window.renderRekapTokoTable = function() {
                 const fMonth = document.getElementById('rekap-filter-bulan').value;
                 const fYear = document.getElementById('rekap-filter-tahun').value.toLowerCase();
@@ -1546,18 +1597,9 @@
             };
             
             window.renderRekapFokusTable = function() {
-                const date = new Date();
-                const defaultBulan = bulanArray[date.getMonth()];
-                const defaultTahun = date.getFullYear().toString();
-
-                const fMonth = document.getElementById('rekap-fokus-bulan')?.value || defaultBulan;
-                const fYear = (document.getElementById('rekap-fokus-tahun')?.value || defaultTahun).toLowerCase();
+                const fMonth = document.getElementById('rekap-fokus-bulan')?.value || '';
+                const fYear = (document.getElementById('rekap-fokus-tahun')?.value || '').toLowerCase();
                 const fToko = (document.getElementById('rekap-fokus-search-toko')?.value || '').toLowerCase();
-
-                const elBulan = document.getElementById('rekap-fokus-bulan');
-                if(elBulan && !elBulan.value) { elBulan.value = defaultBulan; }
-                const elTahun = document.getElementById('rekap-fokus-tahun');
-                if(elTahun && !elTahun.value) { elTahun.value = defaultTahun; }
 
                 const filtered = globalRekapFokusData.filter(item => {
                     let mMatch = !fMonth || item.bulan === fMonth;
@@ -1571,7 +1613,7 @@
 
                 if(filtered.length === 0) {
                     if (thead) thead.innerHTML = `<tr><th class="p-4 text-xs font-bold text-gray-500 uppercase">Data Target Fokus</th></tr>`;
-                    if (tbody) tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500">Tidak ada data target fokus untuk bulan ${fMonth} ${fYear}.</td></tr>`;
+                    if (tbody) tbody.innerHTML = '<tr><td class="p-6 text-center text-gray-500">Tidak ada data rekap target fokus yang sesuai.</td></tr>';
                     return;
                 }
 
@@ -1806,6 +1848,30 @@
                 if(Object.values(prodMap).length === 0) detailTableHtml = '<tr><td colspan="4" class="p-6 text-center text-gray-500">Tidak ada produk yang sesuai dengan pencarian.</td></tr>';
                 document.getElementById('tl-detail-stok-body').innerHTML = detailTableHtml;
             }
+
+            // Perbaikan untuk mencegah OnSnapshot bersarang pada event dropdown
+            document.getElementById('lain-toko-select').addEventListener('change', function() {
+                const selectedTokoId = this.value;
+                const produkSelect = document.getElementById('lain-produk-select');
+                produkSelect.innerHTML = '<option value="" disabled selected>Memuat produk toko...</option>';
+                
+                if(!selectedTokoId) return;
+
+                const namaTokoTerpilih = tokoInfoMap[selectedTokoId]?.toko || '';
+                let pOpts = '<option value="" disabled selected>Pilih Produk Fokus Toko...</option>';
+                let hasProd = false;
+
+                allProdukData.forEach(p => {
+                    if (p.toko === namaTokoTerpilih) {
+                        hasProd = true;
+                        const namaBersih = bersihkanNamaProdukFokus(p.nama);
+                        pOpts += `<option value="${namaBersih}" data-kat="${p.kategori}">${p.kategori} - ${namaBersih} (${p.satuan})</option>`;
+                    }
+                });
+
+                if(!hasProd) pOpts = '<option value="" disabled selected>Toko ini belum mendaftarkan produk.</option>';
+                produkSelect.innerHTML = pOpts;
+            });
         }
 
         window.exportTableToCSV = function(tableId, filename) {
@@ -1815,7 +1881,7 @@
                 let row = [], cols = rows[i].querySelectorAll("td, th");
                 for (let j = 0; j < cols.length; j++) {
                     let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, "").replace(/(\s\s)/gm, " ");
-                    row.push('"' + data.replace(/"/g, '""') + '"');
+                    row.push('"' + data + '"');
                 }
                 csv.push(row.join(","));
             }
@@ -1841,7 +1907,7 @@
                 cell.style.padding = "8px";
             });
 
-            let tableHTML = clonedTable.outerHTML;
+            let tableHTML = clonedTable.outerHTML.replace(/ /g, '%20');
             
             filename = filename ? filename+'\.xls' : 'excel_data.xls';
             downloadLink = document.createElement("a");
@@ -1851,7 +1917,7 @@
                 let blob = new Blob(['\ufeff', tableHTML], { type: dataType });
                 navigator.msSaveOrOpenBlob(blob, filename);
             } else{
-                downloadLink.href = 'data:' + dataType + ', ' + encodeURIComponent('\ufeff' + tableHTML);
+                downloadLink.href = 'data:' + dataType + ', ' + '\ufeff' + tableHTML;
                 downloadLink.download = filename;
                 downloadLink.click();
             }
@@ -1889,29 +1955,12 @@
             const currentBulanIndex = date.getMonth();
             const currentBulan = bulanArray[currentBulanIndex];
             const currentTahun = date.getFullYear().toString();
-            const todayStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            const todayStr = date.toISOString().split('T')[0];
             
             document.getElementById('spm-bulan-title').innerText = `(${currentBulan} ${currentTahun})`;
             document.getElementById('spm-chart-year').innerText = currentTahun;
             document.getElementById('lap-tgl').value = todayStr;
 
-            const elSpmBulan = document.getElementById('spm-rekap-fokus-bulan');
-            if(elSpmBulan) elSpmBulan.value = currentBulan;
-            const elSpmTahun = document.getElementById('spm-rekap-fokus-tahun');
-            if(elSpmTahun) elSpmTahun.value = currentTahun;
-
-            // TAMBAHKAN INI:
-            const elSpmTintaBulan = document.getElementById('spm-tinta-bulan');
-            if(elSpmTintaBulan) elSpmTintaBulan.value = currentBulan;
-            const elSpmTintaTahun = document.getElementById('spm-tinta-tahun');
-            if(elSpmTintaTahun) elSpmTintaTahun.value = currentTahun;
-
-            // TAMBAHKAN 4 BARIS INI:
-const elPoHistBulan = document.getElementById('filter-po-bulan');
-if(elPoHistBulan) elPoHistBulan.value = currentBulan;
-const elPoHistTahun = document.getElementById('filter-po-tahun');
-if(elPoHistTahun) elPoHistTahun.value = currentTahun;
-          
             const daysInMonth = new Date(parseInt(currentTahun), currentBulanIndex + 1, 0).getDate();
             const workDays = (daysInMonth - 4) > 0 ? (daysInMonth - 4) : 1;
 
@@ -1919,189 +1968,13 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
             let produkSatuanMapSPM = {}; 
             const namaTokoAktif = window.globalUserData?.toko || '';
 
+            // Pisahkan Variabel Data
             let spmTargetRegulerData = [];
             let spmLaporanData = [];
             let spmTargetLainData = [];
-            let rawPOHistoryList = [];
-
-            function parseBeratIsi(satuanStr) {
-                if(!satuanStr) return 1;
-                let match = satuanStr.toString().match(/([\d,\.]+)/);
-                if(match) {
-                    return parseFloat(match[1].replace(',', '.')) || 1;
-                }
-                return 1;
-            }
-
-            // FUNGSIONALITAS REKAP PENJUALAN TARGET FOKUS BULANAN PADA SISI SPM (Sama seperti TL)
-            window.renderSPMRekapFokusTable = function() {
-                const date = new Date();
-                const defaultBulan = bulanArray[date.getMonth()];
-                const defaultTahun = date.getFullYear().toString();
-
-                const fMonth = document.getElementById('spm-rekap-fokus-bulan')?.value || defaultBulan;
-                const fYear = (document.getElementById('spm-rekap-fokus-tahun')?.value || defaultTahun).toLowerCase();
-
-                const thead = document.getElementById('spm-rekap-fokus-head');
-                const tbody = document.getElementById('spm-rekap-fokus-body');
-
-                // Filter target RM milik toko ini
-                let targetFokusMap = {};
-                spmTargetLainData.forEach(tFokus => {
-                    const katProduk = produkKatMapSPM[tFokus.produk] || 'RM';
-                    if (katProduk === 'CCM') return;
-
-                    let d = tFokus.tanggal ? new Date(tFokus.tanggal) : new Date();
-                    let b = bulanArray[d.getMonth()];
-                    let y = d.getFullYear().toString();
-                    
-                    if ((!fMonth || b === fMonth) && (!fYear || y.toLowerCase().includes(fYear))) {
-                        let namaProdFokus = bersihkanNamaProdukFokus(tFokus.produk);
-                        let key = `${b}_${y}_${namaProdFokus}`;
-                        
-                        if(!targetFokusMap[key]) {
-                            targetFokusMap[key] = {
-                                bulan: b, tahun: y, periode: `${b} ${y}`,
-                                produk: namaProdFokus, targetVol: 0, targetNilai: 0, capVol: 0, capNilai: 0
-                            };
-                        }
-                        targetFokusMap[key].targetVol += (parseFloat(tFokus.volume) || 0);
-                        targetFokusMap[key].targetNilai += (parseFloat(tFokus.nilai) || 0);
-                    }
-                });
-
-                // Kalkulasi Capaian RM
-                spmLaporanData.forEach(lap => {
-                    if(!lap.nama_produk) return;
-                    const kat = produkKatMapSPM[lap.produk_id] || produkKatMapSPM[lap.nama_produk] || '';
-                    if (kat === 'CCM') return; // Mengabaikan CCM
-
-                    let lapBulan = lap.bulan, lapTahun = lap.tahun;
-
-                    for(let key in targetFokusMap) {
-                        let f = targetFokusMap[key];
-                        if (f.bulan === lapBulan && f.tahun === lapTahun) {
-                            if (cekKecocokanProdukFokus(lap.nama_produk, f.produk)) {
-                                let sat = lap.satuan || lap.kemasan || produkSatuanMapSPM[lap.produk_id] || produkSatuanMapSPM[f.produk] || '1';
-                                let multiplier = parseBeratIsi(sat);
-                                f.capVol += (parseFloat(lap.qty) || 0) * multiplier;
-                                f.capNilai += (parseFloat(lap.total) || 0);
-                            }
-                        }
-                    }
-                });
-
-                const listFokus = Object.values(targetFokusMap);
-
-                if (listFokus.length === 0) {
-                    if (thead) thead.innerHTML = `<tr><th class="p-4 text-xs font-bold text-gray-500 uppercase">Data Target Fokus</th></tr>`;
-                    if (tbody) tbody.innerHTML = `<tr><td class="p-6 text-center text-gray-500">Tidak ada target produk fokus untuk periode ${fMonth || 'Semua Bulan'} ${fYear}.</td></tr>`;
-                    return;
-                }
-
-                const uniqueProducts = [...new Set(listFokus.map(item => item.produk))];
-                let groupedPeriod = {};
-                listFokus.forEach(item => {
-                    let pKey = `${item.bulan}_${item.tahun}`;
-                    if(!groupedPeriod[pKey]) {
-                        groupedPeriod[pKey] = { periode: item.periode, bulan: item.bulan, tahun: item.tahun, products: {} };
-                    }
-                    groupedPeriod[pKey].products[item.produk] = item;
-                });
-
-                let tr1 = `<tr>
-                    <th rowspan="2" class="p-4 text-xs font-bold text-gray-500 uppercase align-middle bg-gray-50 dark:bg-gray-800/80 sticky left-0 z-20 shadow-[1px_0_0_#f3f4f6] dark:shadow-[1px_0_0_#1f2937]">Nama Toko & SPM</th>
-                    <th rowspan="2" class="p-4 text-xs font-bold text-gray-500 uppercase align-middle text-center bg-gray-50 dark:bg-gray-800/80">Periode</th>`;
-                let tr2 = `<tr>`;
-
-                uniqueProducts.forEach(prod => {
-                    tr1 += `<th colspan="3" class="p-3 text-xs font-bold text-orange-600 dark:text-orange-400 uppercase text-center border-b border-gray-200 dark:border-gray-700 border-r border-gray-200 dark:border-gray-700 bg-orange-50 dark:bg-orange-900/10">${prod}</th>`;
-                    tr2 += `
-                        <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">TARGET</th>
-                        <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">ACV</th>
-                        <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-r border-b border-gray-200 dark:border-gray-700">%</th>
-                    `;
-                });
-                tr1 += `</tr>`; tr2 += `</tr>`;
-                if (thead) thead.innerHTML = tr1 + tr2;
-
-                let html = '';
-                const namaSPMG = window.globalUserData?.nama || 'SPM';
-                Object.values(groupedPeriod).forEach(g => {
-                    html += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition border-b border-gray-100 dark:border-gray-800">
-                        <td class="p-3 border-r border-gray-100 dark:border-gray-800 bg-white dark:bg-darkcard sticky left-0 z-10 shadow-[1px_0_0_#f3f4f6] dark:shadow-[1px_0_0_#1f2937]">
-                            <div class="font-bold text-indigo-600 text-sm">${namaTokoAktif}</div>
-                            <div class="text-xs text-gray-500 font-medium">${namaSPMG}</div>
-                        </td>
-                        <td class="p-3 text-sm font-semibold text-center border-r border-gray-100 dark:border-gray-800 whitespace-nowrap">${g.periode}</td>`;
-                    
-                    uniqueProducts.forEach(prod => {
-                        let pData = g.products[prod];
-                        if (pData) {
-                            let pctVol = pData.targetVol > 0 ? (pData.capVol / pData.targetVol * 100) : (pData.capVol > 0 ? 100 : 0);
-                            let badgeVol = pctVol >= 100 ? 'text-green-600 font-bold' : (pctVol >= 70 ? 'text-blue-600 font-bold' : 'text-orange-600 font-bold');
-                            html += `
-                                <td class="p-3 text-sm text-center border-gray-100 dark:border-gray-800">${parseFloat(pData.targetVol.toFixed(2))}</td>
-                                <td class="p-3 text-sm font-bold text-center border-gray-100 dark:border-gray-800">${parseFloat(pData.capVol.toFixed(2))}</td>
-                                <td class="p-3 text-sm text-center bg-gray-50/50 dark:bg-gray-800/30 border-r border-gray-200 dark:border-gray-700 ${badgeVol}">${pctVol.toFixed(1)}%</td>
-                            `;
-                        } else {
-                            html += `
-                                <td class="p-3 text-sm text-center text-gray-300 dark:text-gray-600 border-gray-100 dark:border-gray-800">-</td>
-                                <td class="p-3 text-sm text-center text-gray-300 dark:text-gray-600 border-gray-100 dark:border-gray-800">-</td>
-                                <td class="p-3 text-sm text-center text-gray-300 dark:text-gray-600 bg-gray-50/50 dark:bg-gray-800/30 border-r border-gray-200 dark:border-gray-700">-</td>
-                            `;
-                        }
-                    });
-                    html += `</tr>`;
-                });
-                if (tbody) tbody.innerHTML = html;
-            };
-
-                      // FUNGSIONALITAS RENDER LAPORAN TINTA BERDASARKAN FILTER
-            window.renderSPMTintaTable = function() {
-                const fBulan = document.getElementById('spm-tinta-bulan')?.value || '';
-                const fTahun = (document.getElementById('spm-tinta-tahun')?.value || '').toLowerCase();
-                
-                let tintaHtml = '';
-                const filteredTinta = spmLaporanData.filter(lap => {
-                    const isColourant = (lap.nama_produk || '').toLowerCase().includes('colourant');
-                    if (!isColourant) return false;
-                    
-                    let mMatch = !fBulan || lap.bulan === fBulan;
-                    let yMatch = !fTahun || (lap.tahun || '').toLowerCase().includes(fTahun);
-                    return mMatch && yMatch;
-                });
-
-                filteredTinta.forEach(lap => {
-                    const prodInfo = rawProdukListSPM.find(p => p.id === lap.produk_id);
-                    const sisaStok = prodInfo ? prodInfo.qty : '-';
-                    
-                    let formatTgl = '-';
-                    if (lap.tanggal_lengkap) {
-                        const parts = lap.tanggal_lengkap.split('-'); 
-                        if (parts.length === 3) formatTgl = `${parts[2]}. ${lap.bulan}. ${parts[0]}`;
-                    }
-                    
-                    tintaHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                        <td class="p-4 text-sm font-medium text-gray-700 dark:text-gray-300">${formatTgl}</td>
-                        <td class="p-4 text-sm font-semibold">${lap.nama_produk}</td>
-                        <td class="p-4 text-sm font-black text-purple-600">${lap.qty}</td>
-                        <td class="p-4 text-sm font-bold text-gray-600">${sisaStok}</td>
-                        <td class="p-4 text-center">
-                            <button onclick="hapusLaporan('${lap.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-500 hover:text-white text-red-600 rounded-lg text-xs font-bold transition border border-red-100 shadow-sm"><i class="fas fa-trash"></i></button>
-                        </td>
-                    </tr>`;
-                });
-
-                if(filteredTinta.length === 0) tintaHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500">Belum ada pemakaian tinta/colourant untuk filter bulan dan tahun ini.</td></tr>';
-                const elTinta = document.getElementById('spm-tinta-body');
-                if(elTinta) elTinta.innerHTML = tintaHtml;
-            };
-
 
             function renderSPMData() {
-                // 1. Hitung Target Bulanan CCM
+                // 1. Hitung Target Bulanan
                 let tBulananBulanIni = 0;
                 let targetBulananArray = new Array(12).fill(0);
                 spmTargetRegulerData.forEach(trg => {
@@ -2110,20 +1983,43 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                     if(bIdx !== -1) targetBulananArray[bIdx] += nominal;
                     if(trg.bulan === currentBulan) tBulananBulanIni += nominal;
                 });
+                const tHarian = tBulananBulanIni / workDays;
                 document.getElementById('spm-target-bulanan').innerText = formatRp(tBulananBulanIni);
+                document.getElementById('spm-target-harian').innerText = formatRp(tHarian);
 
-                // 2. Hitung Capaian Omzet
+                // 2. Hitung Capaian
                 let capaianBulananArray = new Array(12).fill(0);
                 let totalCapBulanIni = 0;
                 let capHariIni = 0;
                 rawHistoriPenjualanList = [];
-                let tintaHtml = '';
+                let tintaHtml = ''; // Variabel penampung tabel tinta
 
                 spmLaporanData.forEach(lap => {
+                    // Deteksi jika nama produk mengandung kata "Colourant"
                     const isColourant = (lap.nama_produk || '').toLowerCase().includes('colourant');
 
                     if (isColourant) {
-                         return;
+                        // Cari sisa stok di database master produk
+                        const prodInfo = rawProdukListSPM.find(p => p.id === lap.produk_id);
+                        const sisaStok = prodInfo ? prodInfo.qty : '-';
+                        
+                        // Format: Tanggal. Bulan. Tahun
+                        let formatTgl = '-';
+                        if (lap.tanggal_lengkap) {
+                            const parts = lap.tanggal_lengkap.split('-'); 
+                            if (parts.length === 3) formatTgl = `${parts[2]}. ${lap.bulan}. ${parts[0]}`;
+                        }
+                        
+                        tintaHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                            <td class="p-4 text-sm font-medium text-gray-700 dark:text-gray-300">${formatTgl}</td>
+                            <td class="p-4 text-sm font-semibold">${lap.nama_produk}</td>
+                            <td class="p-4 text-sm font-black text-purple-600">${lap.qty}</td>
+                            <td class="p-4 text-sm font-bold text-gray-600">${sisaStok}</td>
+                            <td class="p-4 text-center">
+                                <button onclick="hapusLaporan('${lap.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-500 hover:text-white text-red-600 rounded-lg text-xs font-bold transition border border-red-100 shadow-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>`;
+                        return; // Hentikan proses disini agar TIDAK MASUK ke Omzet / Histori Utama
                     }
 
                     const kat = produkKatMapSPM[lap.produk_id] || produkKatMapSPM[lap.nama_produk] || 'CCM';
@@ -2147,96 +2043,69 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                     }
                 });
 
-                if(typeof window.filterHistoriPenjualan === 'function') {
-                    window.filterHistoriPenjualan();
-                } else {
-                    renderTabelHistori(rawHistoriPenjualanList);
-                }
-                              // --- TARGET HARIAN TETAP (RATA / FLAT, SKIP HARI MINGGU) ---
-                const baseTargetHarian = tBulananBulanIni / workDays;
-                
-                let targetHarianFinal = baseTargetHarian;
-                if (date.getDay() === 0) { 
-                    targetHarianFinal = 0; // Tampilkan Rp 0 jika hari ini adalah Hari Minggu
-                }
+                // Cetak tabel Tinta ke HTML
+                if(tintaHtml === '') tintaHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500">Belum ada pemakaian tinta/colourant.</td></tr>';
+                const elTinta = document.getElementById('spm-tinta-body');
+                if(elTinta) elTinta.innerHTML = tintaHtml;
 
-                document.getElementById('spm-target-harian').innerText = formatRp(targetHarianFinal);
-                // --------------------------------------------------------------
+                if(window.renderTabelHistori) renderTabelHistori(rawHistoriPenjualanList);
 
-                
                 let pct = tBulananBulanIni > 0 ? (totalCapBulanIni / tBulananBulanIni * 100).toFixed(1) : 0;
                 document.getElementById('spm-total-capaian').innerText = `${formatRp(totalCapBulanIni)} (${pct}%)`;
                 document.getElementById('spm-capaian-hari-ini').innerText = formatRp(capHariIni);
                 updateGrafikTahunanSPM(targetBulananArray, capaianBulananArray, currentTahun);
 
-                // 3. Kalkulasi Produk Fokus Card (Khusus RM)
+                // 3. Kalkulasi Produk Fokus
                 let fokusCardHtml = '';
-                let targetFokusMap = {};
-                
-                spmTargetLainData.forEach(tFokus => {
-                    if(!tFokus.tanggal) return;
-                    const katProduk = produkKatMapSPM[tFokus.produk] || 'RM';
-                    if (katProduk === 'CCM') return;
+                let tr1 = `<tr><th rowspan="2" class="p-4 text-xs font-bold text-gray-500 uppercase align-middle bg-gray-50 dark:bg-gray-800/80 border-r border-gray-200 dark:border-gray-700">Periode</th>`;
+                let tr2 = `<tr>`;
+                let bodyRow = `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition"><td class="p-4 text-sm font-semibold border-r border-gray-100 dark:border-gray-800">${currentBulan} ${currentTahun}</td>`;
 
-                    let d = new Date(tFokus.tanggal);
-                    let b = bulanArray[d.getMonth()];
-                    let y = d.getFullYear().toString();
-                    
-                    if (b === currentBulan && y === currentTahun) {
-                        let namaProdFokus = bersihkanNamaProdukFokus(tFokus.produk);
-                        if(!targetFokusMap[namaProdFokus]) {
-                            targetFokusMap[namaProdFokus] = {
-                                nama: namaProdFokus, targetVol: 0, targetNilai: 0, capVol: 0, capNilai: 0
-                            };
-                        }
-                        targetFokusMap[namaProdFokus].targetVol += (parseFloat(tFokus.volume) || 0);
-                        targetFokusMap[namaProdFokus].targetNilai += (parseFloat(tFokus.nilai) || 0);
-                    }
-                });
-
-                const listProdukFokusBulanIni = Object.values(targetFokusMap);
-
-                if(listProdukFokusBulanIni.length === 0) {
-                    document.getElementById('spm-target-fokus-container').innerHTML = `<div class="bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-500 text-sm col-span-full">Belum ada Target Produk Fokus (RM) untuk bulan ${currentBulan} ${currentTahun}.</div>`;
+                if(spmTargetLainData.length === 0) {
+                    document.getElementById('spm-target-fokus-container').innerHTML = '<div class="bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 text-gray-500 text-sm col-span-full">Belum ada Target Produk Fokus dari Team Leader.</div>';
+                    const spmThead = document.getElementById('spm-rekap-fokus-head');
+                    const spmTbody = document.getElementById('spm-rekap-fokus-body');
+                    if(spmThead) spmThead.innerHTML = `<tr><th class="p-4 text-xs font-bold text-gray-500 uppercase">Data Target Fokus</th></tr>`;
+                    if(spmTbody) spmTbody.innerHTML = '<tr><td class="p-6 text-center text-gray-500">Tidak ada data rekap target fokus.</td></tr>';
                 } else {
-                    const lapBulanIni = spmLaporanData.filter(l => l.bulan === currentBulan && l.tahun === currentTahun);
-                    
-                    lapBulanIni.forEach(l => {
-                        if(!l.nama_produk) return;
-                        const kat = produkKatMapSPM[l.produk_id] || produkKatMapSPM[l.nama_produk] || '';
-                        if (kat === 'CCM') return; // CCM tidak dihitung sebagai produk fokus
+                    spmTargetLainData.forEach(tFokus => {
+                        const targetVol = parseFloat(tFokus.volume) || 0;
+                        const targetNilai = parseFloat(tFokus.nilai) || 0;
+                        const namaProdFokus = bersihkanNamaProdukFokus(tFokus.produk);
 
-                        listProdukFokusBulanIni.forEach(fokus => {
-                            if (cekKecocokanProdukFokus(l.nama_produk, fokus.nama)) {
+                        let capVol = 0;
+                        let capNilai = 0;
+                        
+                        spmLaporanData.forEach(l => {
+                            if(!l.nama_produk) return;
+                            if (cekKecocokanProdukFokus(l.nama_produk, namaProdFokus)) {
                                 let sat = produkSatuanMapSPM[l.produk_id] || produkSatuanMapSPM[l.nama_produk] || l.satuan || l.kemasan || '1';
-                                let multiplier = parseBeratIsi(sat);
-                                
-                                fokus.capVol += (parseFloat(l.qty) || 0) * multiplier;
-                                fokus.capNilai += parseFloat(l.total) || 0;
+                                let matchNum = sat.toString().match(/([\d,\.]+)/);
+                                let multiplier = matchNum ? (parseFloat(matchNum[1].replace(',', '.')) || 1) : 1;
+                                capVol += (parseFloat(l.qty) || 0) * multiplier;
+                                capNilai += parseFloat(l.total) || 0;
                             }
                         });
-                    });
 
-                    listProdukFokusBulanIni.forEach(fokus => {
-                        let pctVol = fokus.targetVol > 0 ? (fokus.capVol / fokus.targetVol * 100) : (fokus.capVol > 0 ? 100 : 0);
-                        let pctNilai = fokus.targetNilai > 0 ? (fokus.capNilai / fokus.targetNilai * 100) : (fokus.capNilai > 0 ? 100 : 0);
+                        let pctVol = targetVol > 0 ? (capVol / targetVol * 100) : (capVol > 0 ? 100 : 0);
+                        let pctNilai = targetNilai > 0 ? (capNilai / targetNilai * 100) : (capNilai > 0 ? 100 : 0);
 
                         fokusCardHtml += `
                         <div class="bg-white dark:bg-darkcard p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
                             <div class="flex justify-between items-start mb-3">
                                 <div>
-                                    <span class="px-2.5 py-1 bg-orange-50 text-orange-600 rounded text-xs font-bold border border-orange-100">Fokus Produk (RM)</span>
-                                    <h4 class="font-bold text-base mt-1 text-gray-800 dark:text-gray-100">${fokus.nama}</h4>
+                                    <span class="px-2.5 py-1 bg-orange-50 text-orange-600 rounded text-xs font-bold border border-orange-100">Fokus Produk</span>
+                                    <h4 class="font-bold text-base mt-1 text-gray-800 dark:text-gray-100">${namaProdFokus}</h4>
                                 </div>
                             </div>
                             <div class="space-y-2 text-sm">
                                 <div class="flex justify-between">
                                     <span class="text-gray-500">Target Berat/Isi:</span>
-                                    <span class="font-bold">${parseFloat(fokus.capVol.toFixed(2))} / ${fokus.targetVol}</span>
+                                    <span class="font-bold">${parseFloat(capVol.toFixed(2))} / ${targetVol}</span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="text-gray-500">Target Nilai (Value):</span>
-                                    <span class="font-bold text-indigo-600">${formatRp(fokus.capNilai)} / ${formatRp(fokus.targetNilai)}</span>
+                                    <span class="font-bold text-indigo-600">${formatRp(capNilai)} / ${formatRp(targetNilai)}</span>
                                 </div>
                                 <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 mt-3 shadow-inner">
                                     <div class="bg-orange-500 h-2 rounded-full" style="width: ${Math.min(pctNilai, 100)}%"></div>
@@ -2244,20 +2113,36 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                                 <div class="text-right text-xs font-bold text-gray-500 mt-1">Capaian Nilai: ${pctNilai.toFixed(1)}%</div>
                             </div>
                         </div>`;
+
+                        tr1 += `<th colspan="3" class="p-3 text-xs font-bold text-orange-600 dark:text-orange-400 uppercase text-center border-b border-gray-200 dark:border-gray-700 border-r border-gray-200 dark:border-gray-700 bg-orange-50 dark:bg-orange-900/10">${namaProdFokus}</th>`;
+                        tr2 += `
+                            <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">Target</th>
+                            <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">ACV</th>
+                            <th class="p-2 text-[10px] font-bold text-gray-500 uppercase text-center bg-gray-50 dark:bg-gray-800/80 border-r border-b border-gray-200 dark:border-gray-700">%</th>
+                        `;
+
+                        let badgeVol = pctVol >= 100 ? 'text-green-600 font-bold' : (pctVol >= 70 ? 'text-blue-600 font-bold' : 'text-orange-600 font-bold');
+                        bodyRow += `
+                            <td class="p-4 text-sm text-center border-gray-100 dark:border-gray-800">${targetVol}</td>
+                            <td class="p-4 text-sm font-bold text-center border-gray-100 dark:border-gray-800">${parseFloat(capVol.toFixed(2))}</td>
+                            <td class="p-4 text-sm text-center ${badgeVol} bg-gray-50/50 dark:bg-gray-800/30 border-r border-gray-100 dark:border-gray-800">${pctVol.toFixed(1)}%</td>
+                        `;
                     });
 
                     document.getElementById('spm-target-fokus-container').innerHTML = fokusCardHtml;
+                    tr1 += `</tr>`; tr2 += `</tr>`; bodyRow += `</tr>`;
+
+                    const spmThead = document.getElementById('spm-rekap-fokus-head');
+                    const spmTbody = document.getElementById('spm-rekap-fokus-body');
+                    if (spmThead) spmThead.innerHTML = tr1 + tr2;
+                    if (spmTbody) spmTbody.innerHTML = bodyRow;
                 }
-                
-                if(window.renderSPMTintaTable) window.renderSPMTintaTable(); 
-                if(window.renderSPMRekapFokusTable) window.renderSPMRekapFokusTable();
-                
             }
 
+            // LISTENER DIPISAH
             const qProd = query(collection(db, "produk"), where("toko", "==", namaTokoAktif));
             onSnapshot(qProd, (snapProd) => {
-                let pSelectLap = '<option value="" disabled selected>Pilih Produk (Tersedia)...</option>';
-                let pSelectPO = '<option value="" disabled selected>Pilih Produk (Tersedia)...</option>';
+                let pSelect = '<option value="" disabled selected>Pilih Produk (Tersedia)...</option>';
                 rawProdukListSPM = [];
                 
                 snapProd.forEach(doc => {
@@ -2268,12 +2153,11 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                     produkSatuanMapSPM[doc.id] = p.satuan || '1';
                     produkSatuanMapSPM[p.nama] = p.satuan || '1';
                     
-                    pSelectLap += `<option value="${doc.id}" data-kat="${p.kategori}" data-nama="${p.nama}" data-satuan="${p.satuan}" data-harga="${p.harga}">${p.kategori} - ${p.nama} (${p.satuan})</option>`;
-                    pSelectPO += `<option value="${doc.id}" data-kat="${p.kategori}" data-nama="${p.nama}" data-satuan="${p.satuan}" data-harga="${p.harga}">${p.kategori} - ${p.nama} (${p.satuan}) - [Stok: ${p.qty}]</option>`;
+                    pSelect += `<option value="${doc.id}" data-kat="${p.kategori}" data-nama="${p.nama}" data-satuan="${p.satuan}" data-harga="${p.harga}">${p.kategori} - ${p.nama} (${p.satuan})</option>`;
                 });
                 
-                document.getElementById('lap-produk').innerHTML = pSelectLap;
-                if(document.getElementById('po-produk')) document.getElementById('po-produk').innerHTML = pSelectPO;
+                document.getElementById('lap-produk').innerHTML = pSelect;
+                if(document.getElementById('po-produk')) document.getElementById('po-produk').innerHTML = pSelect;
                 renderTabelRekapSPM(rawProdukListSPM);
                 renderSPMData();
             });
@@ -2289,14 +2173,6 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
             onSnapshot(qLapYear, (snapLapYear) => {
                 spmLaporanData = [];
                 snapLapYear.forEach(docSnap => spmLaporanData.push({ id: docSnap.id, ...docSnap.data() }));
-                
-                // TAMBAHAN: Sort data agar yang terbaru langsung berada di baris paling atas (Real-time Fix)
-                spmLaporanData.sort((a, b) => {
-                    let dateA = a.created_at ? (a.created_at.toDate ? a.created_at.toDate() : new Date(a.created_at)) : new Date(0);
-                    let dateB = b.created_at ? (b.created_at.toDate ? b.created_at.toDate() : new Date(b.created_at)) : new Date(0);
-                    return dateB - dateA;
-                });
-                
                 renderSPMData();
             });
 
@@ -2307,161 +2183,49 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                 renderSPMData();
             });
 
-          window.renderPOHistoryTable = function() {
-    const fBulan = document.getElementById('filter-po-bulan')?.value || '';
-    const fTahun = (document.getElementById('filter-po-tahun')?.value || '').trim().toLowerCase();
+            const qPoHist = query(collection(db, "po_history"), where("spm_id", "==", uid));
+            onSnapshot(qPoHist, (snapHistPo) => {
+                let poHistHtml = '';
+                let histArr = [];
+                snapHistPo.forEach(doc => histArr.push({ id: doc.id, ...doc.data() }));
+                histArr.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
 
-    const filtered = rawPOHistoryList.filter(data => {
-        const d = data.tanggal ? new Date(data.tanggal) : null;
-        const itemBulan = (d && !isNaN(d)) ? bulanArray[d.getMonth()] : '';
-        const itemTahun = (d && !isNaN(d)) ? d.getFullYear().toString() : '';
+                histArr.forEach(data => {
+                    const d = new Date(data.tanggal);
+                    const tglFormat = d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'});
+                    
+                    let statusBadge = data.status === 'SELESAI' 
+                        ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
+                        : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+                        
+                    let actionBtn = data.status === 'PENDING'
+                        ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${data.qty_order})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
+                        : `<span class="text-xs font-bold text-gray-400 whitespace-nowrap"><i class="fas fa-check-double"></i> Diterima</span>`;
 
-        const matchBulan = !fBulan || itemBulan === fBulan;
-        const matchTahun = !fTahun || itemTahun.toLowerCase().includes(fTahun);
-        return matchBulan && matchTahun;
-    });
-
-    let poHistHtml = '';
-    let totalQtyOrder = 0;
-    let totalQtyDiterima = 0;
-    let totalQtyMenunggu = 0;
-
-    filtered.forEach(data => {
-        const d = new Date(data.tanggal);
-        const tglFormat = !isNaN(d)
-            ? d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'})
-            : '-';
-
-        const qty = parseFloat(data.qty_order) || 0;
-        totalQtyOrder += qty;
-        if (data.status === 'SELESAI') {
-            totalQtyDiterima += qty;
-        } else {
-            totalQtyMenunggu += qty;
+                    poHistHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+                        <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
+                        <td class="p-3 text-sm font-semibold">${data.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${data.kemasan}</span></td>
+                        <td class="p-3 text-sm text-center font-black text-indigo-600">${data.qty_order}</td>
+                        <td class="p-3 text-sm text-center">${statusBadge}</td>
+                        <td class="p-3 text-center">${actionBtn}</td>
+                    </tr>`;
+                });
+                if(histArr.length === 0) poHistHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500 italic">Belum ada histori PO direkam.</td></tr>';
+                const elPoHist = document.getElementById('po-history-body');
+                if (elPoHist) elPoHist.innerHTML = poHistHtml;
+            });
         }
-        
-        let statusBadge = data.status === 'SELESAI' 
-            ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
-            : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
-            
-        let actionBtn = data.status === 'PENDING'
-            ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${data.qty_order})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
-            : `<span class="text-xs font-bold text-gray-400 whitespace-nowrap"><i class="fas fa-check-double"></i> Diterima</span>`;
-
-        poHistHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-            <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
-            <td class="p-3 text-sm font-semibold">${data.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${data.kemasan}</span></td>
-            <td class="p-3 text-sm text-center font-black text-indigo-600">${data.qty_order}</td>
-            <td class="p-3 text-sm text-center">${statusBadge}</td>
-            <td class="p-3 text-center">${actionBtn}</td>
-        </tr>`;
-    });
-
-    if (filtered.length === 0) {
-        poHistHtml = '<tr><td colspan="5" class="p-6 text-center text-gray-500 italic">Tidak ada data histori PO untuk filter bulan dan tahun ini.</td></tr>';
-    }
-    const elPoHist = document.getElementById('po-history-body');
-    if (elPoHist) elPoHist.innerHTML = poHistHtml;
-
-    const elPoTfoot = document.getElementById('po-history-tfoot');
-    if (elPoTfoot) {
-        if (filtered.length > 0) {
-            elPoTfoot.innerHTML = `
-            <tr class="bg-blue-50 dark:bg-blue-900/95 border-t border-blue-200 dark:border-blue-700">
-                <td colspan="2" class="p-3 text-xs font-black text-right text-blue-700 dark:text-blue-300 uppercase tracking-wider backdrop-blur-md">Total Rekap PO (${filtered.length} Item):</td>
-                <td class="p-3 text-sm font-black text-center text-indigo-600 dark:text-indigo-300 backdrop-blur-md">${totalQtyOrder}</td>
-                <td colspan="2" class="p-3 text-xs font-bold text-center text-gray-700 dark:text-gray-200 backdrop-blur-md">
-                    <span class="text-green-600 dark:text-green-400">Diterima: ${totalQtyDiterima}</span> &bull; <span class="text-yellow-600 dark:text-yellow-400">Menunggu: ${totalQtyMenunggu}</span>
-                </td>
-            </tr>`;
-        } else {
-            elPoTfoot.innerHTML = '';
-        }
-    }
-};
-
-window.resetFilterPOHistory = function() {
-    const elBulan = document.getElementById('filter-po-bulan');
-    const elTahun = document.getElementById('filter-po-tahun');
-    if (elBulan) elBulan.value = '';
-    if (elTahun) elTahun.value = '';
-    window.renderPOHistoryTable();
-};
-
-const qPoHist = query(collection(db, "po_history"), where("spm_id", "==", uid));
-onSnapshot(qPoHist, (snapHistPo) => {
-    rawPOHistoryList = [];
-    snapHistPo.forEach(doc => rawPOHistoryList.push({ id: doc.id, ...doc.data() }));
-    rawPOHistoryList.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
-    window.renderPOHistoryTable();
-});
-
-        }
-
-        window.filterLaporanProduk = function() {
-            const keyword = document.getElementById('search-lap-produk').value.toLowerCase();
-            let pSelect = '<option value="" disabled selected>Pilih Produk (Tersedia)...</option>';
-            
-            const filtered = rawProdukListSPM.filter(p => {
-                const searchString = `${p.kategori || ''} ${p.nama || ''} ${p.satuan || ''}`.toLowerCase();
-                const keywords = keyword.split(' ').filter(k => k.trim() !== '');
-                return keywords.every(kw => searchString.includes(kw));
-            });
-            
-            filtered.forEach(p => {
-                pSelect += `<option value="${p.id}" data-kat="${p.kategori}" data-nama="${p.nama}" data-satuan="${p.satuan}" data-harga="${p.harga}">${p.kategori} - ${p.nama} (${p.satuan})</option>`;
-            });
-            
-            const lapProduk = document.getElementById('lap-produk');
-            lapProduk.innerHTML = pSelect;
-            
-            if (keyword !== '' && filtered.length === 1) {
-                lapProduk.selectedIndex = 1; 
-                if (typeof window.hitungTotal === 'function') {
-                    window.hitungTotal();
-                }
-            } else {
-                document.getElementById('lap-harga').value = '';
-                document.getElementById('lap-total').value = 'Rp 0';
-            }
-        };
-
-        window.filterPOProduk = function() {
-            const keyword = document.getElementById('search-po-produk').value.toLowerCase();
-            let pSelect = '<option value="" disabled selected>Pilih Produk (Tersedia)...</option>';
-            
-            const filtered = rawProdukListSPM.filter(p => {
-                const searchString = `${p.kategori || ''} ${p.nama || ''} ${p.satuan || ''}`.toLowerCase();
-                const keywords = keyword.split(' ').filter(k => k.trim() !== '');
-                return keywords.every(kw => searchString.includes(kw));
-            });
-            
-            filtered.forEach(p => {
-                pSelect += `<option value="${p.id}" data-kat="${p.kategori}" data-nama="${p.nama}" data-satuan="${p.satuan}" data-harga="${p.harga}">${p.kategori} - ${p.nama} (${p.satuan}) - [Stok: ${p.qty}]</option>`;
-            });
-            
-            const poProduk = document.getElementById('po-produk');
-            if(poProduk) {
-                poProduk.innerHTML = pSelect;
-                if (keyword !== '' && filtered.length === 1) {
-                    poProduk.selectedIndex = 1; 
-                }
-            }
-        };
 
         window.filterHistoriPenjualan = function() {
             const fTgl = document.getElementById('filter-search-tgl').value;
             const fBulan = document.getElementById('filter-search-bulan').value;
             const fTahun = document.getElementById('filter-search-tahun').value.toLowerCase();
-            const fKategori = document.getElementById('filter-search-kategori') ? document.getElementById('filter-search-kategori').value.toLowerCase() : '';
 
             const filtered = rawHistoriPenjualanList.filter(item => {
                 let matchTgl = !fTgl || item.tanggal === fTgl;
                 let matchBulan = !fBulan || item.bulan === fBulan;
                 let matchTahun = !fTahun || item.tahun.toLowerCase().includes(fTahun);
-                let matchKategori = !fKategori || (item.kategori || '').toLowerCase() === fKategori;
-                
-                return matchTgl && matchBulan && matchTahun && matchKategori;
+                return matchTgl && matchBulan && matchTahun;
             });
             renderTabelHistori(filtered);
         };
@@ -2470,25 +2234,17 @@ onSnapshot(qPoHist, (snapHistPo) => {
             document.getElementById('filter-search-tgl').value = '';
             document.getElementById('filter-search-bulan').value = '';
             document.getElementById('filter-search-tahun').value = '';
-            if (document.getElementById('filter-search-kategori')) {
-                document.getElementById('filter-search-kategori').value = '';
-            }
             renderTabelHistori(rawHistoriPenjualanList);
         };
 
         function renderTabelHistori(list) {
             let historiHtml = '';
-            let totalGlobalRp = 0;
-
             list.forEach(item => {
-                totalGlobalRp += parseFloat(item.total) || 0; 
-
                 historiHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
                     <td class="p-4 text-sm font-medium text-gray-700 dark:text-gray-300">${item.tanggal || '-'}</td>
                     <td class="p-4 text-sm font-bold text-indigo-600"><i class="fas fa-store-alt mr-1 opacity-50"></i> ${item.toko}</td>
                     <td class="p-4 text-sm"><span class="px-2.5 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded text-xs font-bold border border-gray-200 dark:border-gray-600">${item.kategori}</span></td>
                     <td class="p-4 text-sm font-semibold">${item.namaProduk}</td>
-                    <td class="p-4 text-sm text-gray-600 dark:text-gray-400 font-medium">${item.satuan || '-'}</td>
                     <td class="p-4 text-sm">${item.qty}</td>
                     <td class="p-4 text-sm font-black text-green-600">Rp ${item.total.toLocaleString('id-ID')}</td>
                     <td class="p-4 text-center">
@@ -2496,48 +2252,28 @@ onSnapshot(qPoHist, (snapHistPo) => {
                     </td>
                 </tr>`;
             });
-
-            if(list.length === 0) {
-                historiHtml = '<tr><td colspan="8" class="p-6 text-center text-gray-500">Belum ada transaksi direkam.</td></tr>';
-            }
-
-            // Masukkan data transaksi ke Body (Bisa discroll)
+            if(list.length === 0) historiHtml = '<tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada transaksi direkam.</td></tr>';
             document.getElementById('spm-histori-body').innerHTML = historiHtml;
-
-            // RENDER TOTAL KE TFOOT (Sticky/Fix di bawah)
-            let tfootHtml = '';
-            if(list.length > 0) {
-                tfootHtml = `
-                <tr class="bg-indigo-50 dark:bg-indigo-900/95 border-t border-indigo-200 dark:border-indigo-700">
-                    <td colspan="6" class="p-4 text-sm font-black text-right text-indigo-700 dark:text-indigo-400 uppercase tracking-wider backdrop-blur-md">Total Penjualan:</td>
-                    <td colspan="2" class="p-4 text-sm font-black text-green-600 dark:text-green-400 text-left backdrop-blur-md">Rp ${totalGlobalRp.toLocaleString('id-ID')}</td>
-                </tr>`;
-            }
-            
-            const tfootEl = document.getElementById('spm-histori-tfoot');
-            if(tfootEl) {
-                tfootEl.innerHTML = tfootHtml;
-            }
         }
 
-
         window.filterRekapProduk = function() {
-            const keyword = document.getElementById('search-rekap-produk').value.toLowerCase();
-            const kategoriValue = document.getElementById('filter-kategori-produk').value.toLowerCase();
-            
-            const filtered = rawProdukListSPM.filter(p => {
-                const matchKeyword = (p.nama || '').toLowerCase().includes(keyword) || (p.kategori || '').toLowerCase().includes(keyword);
-                const matchKategori = kategoriValue === "" || (p.kategori || '').toLowerCase() === kategoriValue;
-                
-                return matchKeyword && matchKategori;
-            });
-            
-            renderTabelRekapSPM(filtered);
-        };
+    const keyword = document.getElementById('search-rekap-produk').value.toLowerCase();
+    const kategoriValue = document.getElementById('filter-kategori-produk').value.toLowerCase();
+    
+    const filtered = rawProdukListSPM.filter(p => {
+        // Cek kecocokan teks pencarian (nama atau kategori)
+        const matchKeyword = p.nama.toLowerCase().includes(keyword) || p.kategori.toLowerCase().includes(keyword);
+        // Cek kecocokan dropdown filter kategori
+        const matchKategori = kategoriValue === "" || p.kategori.toLowerCase() === kategoriValue;
+        
+        return matchKeyword && matchKategori;
+    });
+    
+    renderTabelRekapSPM(filtered);
+};
+
 
         function renderTabelRekapSPM(list) {
-          // KODE BARU: Mengurutkan list produk berdasarkan Abjad A-Z (Nama Produk)
-            list.sort((a, b) => (a.nama || '').localeCompare(b.nama || ''));
             let pTable = '';
             list.forEach(p => {
                 pTable += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
@@ -2557,24 +2293,11 @@ onSnapshot(qPoHist, (snapHistPo) => {
         }
 
         window.hapusLaporan = async function(id) {
-            const res = await Swal.fire({ title: 'Hapus Histori?', text: "Data penjualan ini akan dihapus dari sistem, dan stok produk akan dikembalikan secara otomatis.", icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Ya, Hapus & Restock' });
+            const res = await Swal.fire({ title: 'Hapus Histori?', text: "Data penjualan ini akan dihapus dari sistem.", icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Ya, Hapus' });
             if(res.isConfirmed) {
                 try {
-                    const lapRef = doc(db, "laporan", id);
-                    const lapSnap = await getDoc(lapRef);
-                    if (lapSnap.exists()) {
-                        const lapData = lapSnap.data();
-                        if (lapData.produk_id && lapData.qty) {
-                            const produkRef = doc(db, "produk", lapData.produk_id);
-                            const produkSnap = await getDoc(produkRef);
-                            if (produkSnap.exists()) {
-                                const currentQty = parseFloat(produkSnap.data().qty) || 0;
-                                await updateDoc(produkRef, { qty: currentQty + parseFloat(lapData.qty) });
-                            }
-                        }
-                    }
-                    await deleteDoc(lapRef);
-                    Toast.fire({ icon: 'success', title: 'Histori dihapus & Stok barang dikembalikan.' });
+                    await deleteDoc(doc(db, "laporan", id));
+                    Toast.fire({ icon: 'success', title: 'Histori berhasil dihapus.' });
                 } catch(e) { Swal.fire('Error', e.message, 'error'); }
             }
         };
@@ -2714,8 +2437,9 @@ onSnapshot(qPoHist, (snapHistPo) => {
             const inputQty = parseFloat(document.getElementById('prod-qty').value);
             const inputHarga = parseFloat(document.getElementById('prod-harga').value || 0);
 
+            // Cek apakah produk dengan nama dan kemasan yang sama persis sudah ada di toko ini
             const isDuplicate = rawProdukListSPM.some(p => 
-                (p.nama || '').toLowerCase().trim() === inputNama.toLowerCase().trim() && 
+                p.nama.toLowerCase().trim() === inputNama.toLowerCase().trim() && 
                 p.satuan === inputSatuan
             );
 
@@ -2726,7 +2450,7 @@ onSnapshot(qPoHist, (snapHistPo) => {
                     html: `Produk <b>${inputNama}</b> dengan kemasan <b>${inputSatuan}</b> sudah terdaftar di toko ini. Silakan edit stok produk yang sudah ada di menu <b>Daftar Harga</b>.`
                 });
                 btn.disabled = false;
-                return;
+                return; // Batalkan proses simpan
             }
 
             btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan...`;
@@ -2770,7 +2494,7 @@ onSnapshot(qPoHist, (snapHistPo) => {
                 await addDoc(collection(db, "laporan"), {
                     spm_id: currentUser.uid, tl_id: currentTLId, toko: namaTokoSnapshot, tanggal_lengkap: tgl,
                     bulan: bulanStr, tahun: thn, produk_id: produkId, nama_produk: nmProduk, satuan: satuanProd,
-                    kemasan: satuanProd, qty: qtyTerjual, harga: parseFloat(document.getElementById('lap-harga').value || 0),
+                    kemasan: satuanProd, qty: qtyTerjual, harga: parseFloat(document.getElementById('lap-harga').value),
                     total: parseFloat(document.getElementById('lap-total').value.replace(/[^0-9]/g, '')), created_at: new Date()
                 });
 
@@ -2787,12 +2511,6 @@ onSnapshot(qPoHist, (snapHistPo) => {
                 document.getElementById('lap-qty').value = '1';
                 document.getElementById('lap-harga').value = '';
                 document.getElementById('lap-total').value = 'Rp 0';
-                
-                const searchLapEl = document.getElementById('search-lap-produk');
-                if(searchLapEl) {
-                    searchLapEl.value = '';
-                    window.filterLaporanProduk(); 
-                }
             } catch(e){ 
                 Swal.fire('Error', e.message, 'error'); 
             } finally { 
@@ -2889,9 +2607,19 @@ onSnapshot(qPoHist, (snapHistPo) => {
                 for (let item of poItemList) {
                     try {
                         await addDoc(collection(db, "po_history"), {
-                            spm_id: currentUser.uid, toko: toko, produk_id: item.produkId, nama_produk: item.nama,
-                            kategori: item.kategori, kemasan: item.kemasan, qty_order: item.qty, tanggal: tglPoIsos, status: 'PENDING'
-                        });
+                            spm_id: currentUser.uid,
+                            tl_id: currentTLId,
+                            nama_spm: spm,
+                            toko: toko,
+                            produk_id: item.produkId,
+                            nama_produk: item.nama,
+                            kategori: item.kategori,
+                            kemasan: item.kemasan,
+                            qty_order: item.qty,
+                            tanggal: tglPoIsos,
+                            status: 'PENDING'
+                      });
+
                     } catch(err) { console.error("Gagal simpan histori PO:", err); }
                 }
 
@@ -2986,106 +2714,6 @@ onSnapshot(qPoHist, (snapHistPo) => {
 
             } catch (error) { Swal.fire('Error', error.message, 'error'); } finally { btn.disabled = false; btn.innerHTML = `<i class="fas fa-plus-circle mr-2"></i>Buat Akun Tim & Daftarkan Toko`; }
         });
-
-          // ================= FITUR EXPORT PRODUK & HARGA =================
-function getExportProdukHtml() {
-    const toko = window.globalUserData?.toko || 'Toko Tidak Diketahui';
-    const keyword = document.getElementById('search-rekap-produk').value.toLowerCase();
-    const kategoriValue = document.getElementById('filter-kategori-produk').value.toLowerCase();
-    
-    // Ambil data yang difilter saat ini
-    const filtered = rawProdukListSPM.filter(p => {
-        const matchKeyword = (p.nama || '').toLowerCase().includes(keyword) || (p.kategori || '').toLowerCase().includes(keyword);
-        const matchKategori = kategoriValue === "" || (p.kategori || '').toLowerCase() === kategoriValue;
-        return matchKeyword && matchKategori;
-    });
-
-    // Urutkan A-Z
-    filtered.sort((a, b) => (a.nama || '').localeCompare(b.nama || ''));
-
-    // Buat HTML dengan border (kotak-kotak) untuk Print / Excel
-    let html = `
-    <div id="print-area" style="font-family: Arial, sans-serif; color: #000; padding: 10px; width: 100%;">
-        <h2 style="text-align: center; margin-bottom: 5px; color: #000;">DAFTAR PRODUK & STOK</h2>
-        <h3 style="text-align: center; margin-top: 0; margin-bottom: 20px; color: #000; text-transform: uppercase;">${toko}</h3>
-        <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
-            <thead>
-                <tr style="background-color: #e5e7eb;">
-                    <th style="border: 1px solid #000; padding: 8px; text-align: center; font-weight: bold;">Kategori</th>
-                    <th style="border: 1px solid #000; padding: 8px; text-align: left; font-weight: bold;">Nama Produk</th>
-                    <th style="border: 1px solid #000; padding: 8px; text-align: center; font-weight: bold;">Stock Qty</th>
-                    <th style="border: 1px solid #000; padding: 8px; text-align: center; font-weight: bold;">Kemasan</th>
-                </tr>
-            </thead>
-            <tbody>`;
-    
-    filtered.forEach(p => {
-        html += `
-                <tr>
-                    <td style="border: 1px solid #000; padding: 8px; text-align: center;">${p.kategori}</td>
-                    <td style="border: 1px solid #000; padding: 8px; text-align: left;">${p.nama}</td>
-                    <td style="border: 1px solid #000; padding: 8px; text-align: center; font-weight: bold;">${p.qty}</td>
-                    <td style="border: 1px solid #000; padding: 8px; text-align: center;">${p.satuan || '-'}</td>
-                </tr>`;
-    });
-
-    if(filtered.length === 0) {
-        html += `<tr><td colspan="4" style="border: 1px solid #000; padding: 8px; text-align: center;">Tidak ada data produk</td></tr>`;
-    }
-
-    html += `</tbody></table></div>`;
-    return html;
-}
-
-window.exportProdukToExcel = function() {
-    let html = getExportProdukHtml();
-    let dataType = 'application/vnd.ms-excel';
-    let filename = 'Stok_Produk_' + (window.globalUserData?.toko || 'Toko').replace(/\s+/g, '_') + '.xls';
-    
-    let downloadLink = document.createElement("a");
-    document.body.appendChild(downloadLink);
-    
-    if (navigator.msSaveOrOpenBlob) {
-        let blob = new Blob(['\ufeff', html], { type: dataType });
-        navigator.msSaveOrOpenBlob(blob, filename);
-    } else {
-        downloadLink.href = 'data:' + dataType + ', ' + encodeURIComponent('\ufeff' + html);
-        downloadLink.download = filename;
-        downloadLink.click();
-    }
-    document.body.removeChild(downloadLink);
-};
-
-window.exportProdukToPDF = function() {
-    let html = getExportProdukHtml();
-    
-    let tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
-    tempDiv.style.position = 'absolute';
-    tempDiv.style.left = '-9999px';
-    tempDiv.style.top = '0';
-    tempDiv.style.width = '800px'; 
-    document.body.appendChild(tempDiv);
-
-    const toko = window.globalUserData?.toko || 'Toko';
-    const filename = `Stok_Produk_${toko.replace(/\s+/g, '_')}.pdf`;
-    
-    Swal.fire({ title: 'Menyiapkan PDF...', text: 'Tunggu sebentar.', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-
-    const optPdf = { 
-        margin: 0.5, 
-        filename: filename, 
-        image: { type: 'jpeg', quality: 0.98 }, 
-        html2canvas: { scale: 2 }, 
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } 
-    };
-
-    html2pdf().set(optPdf).from(tempDiv.firstElementChild).save().then(() => {
-        Swal.close();
-        document.body.removeChild(tempDiv);
-    });
-};
-
     </script>
 
     <!-- SCRIPT UI & LOGIKA RESPONSIVE SIDEBAR + API WILAYAH -->
@@ -3235,7 +2863,7 @@ window.exportProdukToPDF = function() {
             }
             const total = (parseFloat(lapQty.value) || 0) * (parseFloat(lapHarga.value) || 0);
             lapTotal.value = "Rp " + total.toLocaleString('id-ID');
-        } 
+        }
     </script>
     
     <!-- Script WA Transparan saat di-scroll -->
