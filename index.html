@@ -1579,7 +1579,7 @@ onSnapshot(qPoTL, (snapPo) => {
     allPoTL.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
 
     // Tampilkan / Sembunyikan Titik Merah Notifikasi jika ada status PENDING
-    const adaPending = allPoTL.some(item => item.status === 'PENDING');
+    const adaPending = allPoTL.some(item => item.status !== 'SELESAI');
     const dot = document.getElementById('notif-po-dot');
     if (dot) {
         if (adaPending) dot.classList.remove('hidden');
@@ -1607,7 +1607,7 @@ window.renderPoTokoTL = function() {
             groupedByToko[namaToko] = { items: [], pendingCount: 0 };
         }
         groupedByToko[namaToko].items.push({ ...item, nama_spm: namaSpm });
-        if (item.status === 'PENDING') groupedByToko[namaToko].pendingCount++;
+        if (item.status !== 'SELESAI') groupedByToko[namaToko].pendingCount++;
     });
 
     const tokoKeys = Object.keys(groupedByToko);
@@ -1627,9 +1627,14 @@ window.renderPoTokoTL = function() {
         group.items.forEach(po => {
             const d = new Date(po.tanggal);
             const tglFormat = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-            const statusBadge = po.status === 'SELESAI'
-                ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
-                : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+            const qtyOrderTL = parseFloat(po.qty_order) || 0;
+            const qtyDiterimaTL = po.status === 'SELESAI' ? qtyOrderTL : (parseFloat(po.qty_diterima) || 0);
+
+          const statusBadge = po.status === 'SELESAI'
+              ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
+            : (qtyDiterimaTL > 0
+              ? `<span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-bold border border-blue-200 uppercase">Parsial (${qtyDiterimaTL}/${qtyOrderTL})</span>`
+            : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>');
 
             rows += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
                 <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
@@ -2484,26 +2489,33 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
             ? d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'})
             : '-';
 
-        const qty = parseFloat(data.qty_order) || 0;
-        totalQtyOrder += qty;
-        if (data.status === 'SELESAI') {
-            totalQtyDiterima += qty;
-        } else {
-            totalQtyMenunggu += qty;
-        }
+        const qtyOrder = parseFloat(data.qty_order) || 0;
+        const qtyDiterima = data.status === 'SELESAI' 
+            ? (parseFloat(data.qty_diterima) || qtyOrder) 
+            : (parseFloat(data.qty_diterima) || 0);
+        const qtySisa = Math.max(0, qtyOrder - qtyDiterima);
+
+        totalQtyOrder += qtyOrder;
+        totalQtyDiterima += qtyDiterima;
+        totalQtyMenunggu += qtySisa;
         
-        let statusBadge = data.status === 'SELESAI' 
-            ? '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>'
-            : '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+        let statusBadge = '';
+        if (data.status === 'SELESAI' || qtySisa === 0) {
+            statusBadge = '<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold border border-green-200 uppercase">Selesai</span>';
+        } else if (qtyDiterima > 0) {
+            statusBadge = `<span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-bold border border-blue-200 uppercase">Parsial (${qtyDiterima}/${qtyOrder})</span>`;
+        } else {
+            statusBadge = '<span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-[10px] font-bold border border-yellow-200 uppercase">Menunggu</span>';
+        }
             
-        let actionBtn = data.status === 'PENDING'
-            ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${data.qty_order})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
+        let actionBtn = (data.status !== 'SELESAI' && qtySisa > 0)
+            ? `<button onclick="terimaBarangPO('${data.id}', '${data.produk_id}', ${qtyOrder}, ${qtyDiterima})" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap"><i class="fas fa-box-open mr-1"></i> Datang</button>`
             : `<span class="text-xs font-bold text-gray-400 whitespace-nowrap"><i class="fas fa-check-double"></i> Diterima</span>`;
 
         poHistHtml += `<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
             <td class="p-3 text-xs text-gray-500">${tglFormat}</td>
             <td class="p-3 text-sm font-semibold">${data.nama_produk} <span class="text-[10px] font-bold text-blue-600 border border-blue-200 bg-blue-50 rounded px-1 ml-1">${data.kemasan}</span></td>
-            <td class="p-3 text-sm text-center font-black text-indigo-600">${data.qty_order}</td>
+            <td class="p-3 text-sm text-center font-black text-indigo-600">${qtyOrder}</td>
             <td class="p-3 text-sm text-center">${statusBadge}</td>
             <td class="p-3 text-center">${actionBtn}</td>
         </tr>`;
@@ -2531,6 +2543,7 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
         }
     }
 };
+
 
 window.resetFilterPOHistory = function() {
     const elBulan = document.getElementById('filter-po-bulan');
@@ -2773,28 +2786,72 @@ onSnapshot(qPoHist, (snapHistPo) => {
             }
         };
 
-        window.terimaBarangPO = async function(docId, produkId, qty) {
-            const res = await Swal.fire({
-                title: 'Barang Sudah Datang?', text: `Stok produk ini akan otomatis bertambah sebanyak ${qty}.`, icon: 'question',
-                showCancelButton: true, confirmButtonColor: '#10b981', confirmButtonText: 'Ya, Tambah Stok'
-            });
-            
-            if(res.isConfirmed) {
-                try {
-                    const prodRef = doc(db, "produk", produkId);
-                    const prodSnap = await getDoc(prodRef);
-                    if (prodSnap.exists()) {
-                        const currentQty = parseFloat(prodSnap.data().qty) || 0;
-                        await updateDoc(prodRef, { qty: currentQty + qty });
-                        await updateDoc(doc(db, "po_history", docId), { status: 'SELESAI' });
-                        Toast.fire({ icon: 'success', title: 'Stok berhasil ditambahkan!' });
-                    } else {
-                        Swal.fire('Gagal', 'Data master produk sudah tidak ada, tidak dapat menambah stok otomatis.', 'error');
-                        await updateDoc(doc(db, "po_history", docId), { status: 'SELESAI' });
-                    }
-                } catch(e) { Swal.fire('Error', e.message, 'error'); }
+        window.terimaBarangPO = async function(docId, produkId, qtyOrder, qtyDiterimaSebelumnya = 0) {
+    const order = parseFloat(qtyOrder) || 0;
+    const sudahDiterima = parseFloat(qtyDiterimaSebelumnya) || 0;
+    const sisaOrder = Math.max(0, order - sudahDiterima);
+
+    if (sisaOrder <= 0) return;
+
+    const { value: qtyDatang } = await Swal.fire({
+        title: 'Penyesuaian Barang Datang',
+        html: `
+            <div class="text-left text-sm space-y-2">
+                <p>Total Order: <b>${order}</b></p>
+                <p>Sudah Diterima: <b class="text-green-600">${sudahDiterima}</b></p>
+                <p>Sisa Belum Datang: <b class="text-orange-600">${sisaOrder}</b></p>
+                <label class="block text-xs font-bold mt-3">Jumlah Barang Datang Sekarang:</label>
+                <input id="swal-qty-datang" type="number" min="1" max="${sisaOrder}" value="${sisaOrder}" class="swal2-input !w-full !m-0 !mt-1 !p-2 !text-sm border">
+            </div>
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#10b981',
+        confirmButtonText: 'Simpan & Tambah Stok',
+        preConfirm: () => {
+            const val = parseFloat(document.getElementById('swal-qty-datang').value);
+            if (!val || val <= 0) {
+                Swal.showValidationMessage('Jumlah barang datang minimal 1');
+                return false;
             }
-        };
+            if (val > sisaOrder) {
+                Swal.showValidationMessage(`Maksimal sisa yang belum datang adalah ${sisaOrder}`);
+                return false;
+            }
+            return val;
+        }
+    });
+
+    if (qtyDatang) {
+        try {
+            const prodRef = doc(db, "produk", produkId);
+            const prodSnap = await getDoc(prodRef);
+            const totalDiterimaBaru = sudahDiterima + qtyDatang;
+            const statusBaru = totalDiterimaBaru >= order ? 'SELESAI' : 'PARSIAL';
+
+            if (prodSnap.exists()) {
+                const currentQty = parseFloat(prodSnap.data().qty) || 0;
+                await updateDoc(prodRef, { qty: currentQty + qtyDatang });
+                await updateDoc(doc(db, "po_history", docId), {
+                    qty_diterima: totalDiterimaBaru,
+                    status: statusBaru
+                });
+                Toast.fire({
+                    icon: 'success',
+                    title: `Stok +${qtyDatang} berhasil! (${totalDiterimaBaru}/${order})`
+                });
+            } else {
+                await updateDoc(doc(db, "po_history", docId), {
+                    qty_diterima: totalDiterimaBaru,
+                    status: statusBaru
+                });
+                Swal.fire('Gagal Tambah Stok', 'Data master produk sudah tidak ada, namun status penerimaan PO tetap diperbarui.', 'warning');
+            }
+        } catch(e) {
+            Swal.fire('Error', e.message, 'error');
+        }
+    }
+};
 
         let mySpmChart = null;
         function updateGrafikTahunanSPM(targetArray, capaianArray, tahun) {
@@ -3438,7 +3495,7 @@ window.exportProdukToPDF = function() {
             lapHarga.addEventListener('input', hitungTotal);
         }
 
-        function hitungTotal() {
+       window.hitungTotal = function() {
             if(lapProduk.selectedIndex <= 0) return;
             const opt = lapProduk.options[lapProduk.selectedIndex];
             const kat = opt.getAttribute('data-kat');
