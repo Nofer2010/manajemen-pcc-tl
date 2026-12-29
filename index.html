@@ -3484,31 +3484,34 @@ window.exportProdukToPDF = function() {
             });
         }
 
-        const lapProduk = document.getElementById('lap-produk');
+                const lapProduk = document.getElementById('lap-produk');
         const lapHarga = document.getElementById('lap-harga');
         const lapQty = document.getElementById('lap-qty');
         const lapTotal = document.getElementById('lap-total');
-        
-        if(lapProduk) {
-            lapProduk.addEventListener('change', hitungTotal);
-            lapQty.addEventListener('input', hitungTotal);
-            lapHarga.addEventListener('input', hitungTotal);
-        }
 
-       window.hitungTotal = function() {
-            if(lapProduk.selectedIndex <= 0) return;
+        window.hitungTotal = function() {
+            if (!lapProduk || lapProduk.selectedIndex <= 0) return;
             const opt = lapProduk.options[lapProduk.selectedIndex];
             const kat = opt.getAttribute('data-kat');
             
-            if(kat !== 'CCM') {
+            if (kat !== 'CCM') {
                 lapHarga.value = opt.getAttribute('data-harga');
-                lapHarga.readOnly = true; lapHarga.classList.add('bg-gray-200', 'dark:bg-gray-700');
+                lapHarga.readOnly = true;
+                lapHarga.classList.add('bg-gray-200', 'dark:bg-gray-700');
             } else {
-                lapHarga.readOnly = false; lapHarga.classList.remove('bg-gray-200', 'dark:bg-gray-700');
+                lapHarga.readOnly = false;
+                lapHarga.classList.remove('bg-gray-200', 'dark:bg-gray-700');
             }
             const total = (parseFloat(lapQty.value) || 0) * (parseFloat(lapHarga.value) || 0);
             lapTotal.value = "Rp " + total.toLocaleString('id-ID');
-        } 
+        };
+
+        if (lapProduk) {
+            lapProduk.addEventListener('change', window.hitungTotal);
+            lapQty.addEventListener('input', window.hitungTotal);
+            lapHarga.addEventListener('input', window.hitungTotal);
+        }
+
     </script>
     
     <!-- Script WA Transparan saat di-scroll -->
