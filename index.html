@@ -120,10 +120,11 @@
             </div>
             <div class="flex items-center gap-4">
                 <button id="theme-toggle" class="text-gray-500 hover:text-indigo-600 bg-gray-100 hover:bg-indigo-50 dark:bg-gray-800 dark:hover:bg-gray-700 p-2.5 rounded-full transition"><i class="fas fa-moon" id="theme-icon"></i></button>
-                <div class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-full border border-gray-200 dark:border-gray-700">
-                    <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex justify-center items-center font-bold text-xs"><i class="fas fa-user"></i></div>
-                    <span id="user-profile-name" class="font-semibold text-gray-700 dark:text-gray-300 hidden md:block text-sm">Memuat...</span>
-                </div>
+                <div onclick="bukaPengaturanAkun()" title="Klik untuk Edit Profil, Email & Password" class="flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-full border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-indigo-400 transition">
+              <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex justify-center items-center font-bold text-xs"><i class="fas fa-user"></i></div>
+                <span id="user-profile-name" class="font-semibold text-gray-700 dark:text-gray-300 hidden md:block text-sm">Memuat...</span>
+                  </div>
+
                 <button id="btn-logout" class="bg-red-50 text-red-600 hover:bg-red-500 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition shadow-sm border border-red-100"><i class="fas fa-sign-out-alt"></i></button>
             </div>
         </nav>
@@ -1062,7 +1063,18 @@
     <!-- SCRIPT FIREBASE LOGIC UTAMA -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { 
+    getAuth, 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    onAuthStateChanged, 
+    signOut,
+    EmailAuthProvider,
+    reauthenticateWithCredential,
+    verifyBeforeUpdateEmail,
+    updatePassword
+} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
         import { getFirestore, doc, setDoc, updateDoc, deleteDoc, getDoc, collection, addDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -3220,6 +3232,115 @@ onSnapshot(qPoHist, (snapHistPo) => {
                 }
             });
         });
+
+      window.bukaPengaturanAkun = async function() {
+    if (!currentUser || !window.globalUserData) return;
+
+    const currentNama = window.globalUserData.nama || '';
+    const currentEmail = currentUser.email || '';
+
+    const { value: formValues } = await Swal.fire({
+        title: 'Pengaturan Akun & Profil',
+        html: `
+            <div class="text-left space-y-3 text-sm">
+                <div>
+                    <label class="text-xs font-bold text-gray-600">Nama Profil</label>
+                    <input id="swal-prof-nama" type="text" class="swal2-input !w-full !m-0 !mt-1 !p-2.5 !text-sm border" value="${currentNama}" placeholder="Nama lengkap...">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">Email Baru (Opsional)</label>
+                    <input id="swal-prof-email" type="email" class="swal2-input !w-full !m-0 !mt-1 !p-2.5 !text-sm border" value="${currentEmail}" placeholder="emailbaru@domain.com">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">Password Baru (Opsional, min. 6 karakter)</label>
+                    <input id="swal-prof-pass-baru" type="password" class="swal2-input !w-full !m-0 !mt-1 !p-2.5 !text-sm border" placeholder="Kosongkan jika tidak ganti password">
+                </div>
+                <div class="pt-2 border-t border-gray-200">
+                    <label class="text-xs font-bold text-red-600">Password Saat Ini (Wajib jika ganti Email / Password)</label>
+                    <input id="swal-prof-pass-lama" type="password" class="swal2-input !w-full !m-0 !mt-1 !p-2.5 !text-sm border" placeholder="Masukkan password aktif sekarang">
+                </div>
+            </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'Simpan Perubahan',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#4f46e5',
+        preConfirm: () => {
+            const namaBaru = document.getElementById('swal-prof-nama').value.trim();
+            const emailBaru = document.getElementById('swal-prof-email').value.trim();
+            const passBaru = document.getElementById('swal-prof-pass-baru').value;
+            const passLama = document.getElementById('swal-prof-pass-lama').value;
+
+            if (!namaBaru) {
+                Swal.showValidationMessage('Nama profil tidak boleh kosong!');
+                return false;
+            }
+            if ((emailBaru !== currentEmail || passBaru.length > 0) && !passLama) {
+                Swal.showValidationMessage('Masukkan Password Saat Ini untuk verifikasi ganti Email/Password!');
+                return false;
+            }
+            if (passBaru.length > 0 && passBaru.length < 6) {
+                Swal.showValidationMessage('Password baru minimal 6 karakter!');
+                return false;
+            }
+            return { namaBaru, emailBaru, passBaru, passLama };
+        }
+    });
+
+    if (!formValues) return;
+
+    Swal.fire({ title: 'Memproses...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+    try {
+        const { namaBaru, emailBaru, passBaru, passLama } = formValues;
+        const gantiEmail = emailBaru && emailBaru !== currentEmail;
+        const gantiPass = passBaru.length > 0;
+
+        // 1. Re-autentikasi wajib dari Firebase jika ganti email atau password
+        if (gantiEmail || gantiPass) {
+            const credential = EmailAuthProvider.credential(currentEmail, passLama);
+            await reauthenticateWithCredential(currentUser, credential);
+        }
+
+        // 2. Update Nama di Firestore (Tidak menyentuh data stok / toko)
+        if (namaBaru !== currentNama) {
+            await updateDoc(doc(db, "users", currentUser.uid), { nama: namaBaru });
+            window.globalUserData.nama = namaBaru;
+            const labelEl = document.getElementById('user-profile-name');
+            if (labelEl) {
+                labelEl.innerText = `${namaBaru} (${window.globalUserData.jabatan || currentRole})`;
+            }
+        }
+
+        // 3. Update Password jika diisi
+        if (gantiPass) {
+            await updatePassword(currentUser, passBaru);
+        }
+
+        // 4. Update Email (Firebase modern wajib kirim link verifikasi ke email baru)
+        if (gantiEmail) {
+            await verifyBeforeUpdateEmail(currentUser, emailBaru);
+            await updateDoc(doc(db, "users", currentUser.uid), { email: emailBaru });
+            window.globalUserData.email = emailBaru;
+            Swal.fire(
+                'Berhasil!',
+                `Profil diperbarui. Silakan cek inbox/spam <b>${emailBaru}</b> dan klik link verifikasi dari Firebase untuk mengaktifkan email login baru.`,
+                'success'
+            );
+            return;
+        }
+
+        Toast.fire({ icon: 'success', title: 'Profil & Akun berhasil diperbarui!' });
+    } catch (err) {
+        let pesan = err.message;
+        if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+            pesan = 'Password saat ini salah!';
+        } else if (err.code === 'auth/email-already-in-use') {
+            pesan = 'Email baru sudah digunakan oleh akun lain!';
+        }
+        Swal.fire('Gagal', pesan, 'error');
+    }
+};
 
         document.getElementById('form-toko').addEventListener('submit', async (e) => {
             e.preventDefault();
