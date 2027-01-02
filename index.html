@@ -2274,6 +2274,7 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                 let tBulananBulanIni = 0;
                 let targetBulananArray = new Array(12).fill(0);
                 spmTargetRegulerData.forEach(trg => {
+                  if (trg.tahun !== currentTahun) return;
                     const bIdx = bulanArray.indexOf(trg.bulan);
                     const nominal = parseFloat(trg.nominal) || 0;
                     if(bIdx !== -1) targetBulananArray[bIdx] += nominal;
@@ -2305,7 +2306,7 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                         qty: lap.qty || 0, total: lap.total || 0
                     });
 
-                    if(kat === 'CCM') {
+                    if(kat === 'CCM' && lap.tahun === currentTahun) {
                         const bIdx = bulanArray.indexOf(lap.bulan);
                         const tot = parseFloat(lap.total) || 0;
                         if(bIdx !== -1) capaianBulananArray[bIdx] += tot;
@@ -2447,14 +2448,14 @@ if(elPoHistTahun) elPoHistTahun.value = currentTahun;
                 renderSPMData();
             });
 
-            const qTargetYear = query(collection(db, "target_reguler"), where("toko_id", "==", uid), where("tahun", "==", currentTahun));
+            const qTargetYear = query(collection(db, "target_reguler"), where("toko_id", "==", uid));
             onSnapshot(qTargetYear, (snapTargetYear) => {
                 spmTargetRegulerData = [];
                 snapTargetYear.forEach(doc => spmTargetRegulerData.push(doc.data()));
                 renderSPMData();
             });
 
-            const qLapYear = query(collection(db, "laporan"), where("spm_id", "==", uid), where("tahun", "==", currentTahun));
+            const qLapYear = query(collection(db, "laporan"), where("spm_id", "==", uid));
             onSnapshot(qLapYear, (snapLapYear) => {
                 spmLaporanData = [];
                 snapLapYear.forEach(docSnap => spmLaporanData.push({ id: docSnap.id, ...docSnap.data() }));
